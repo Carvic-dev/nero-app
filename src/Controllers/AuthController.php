@@ -14,7 +14,7 @@ final class AuthController
     public function mostrarLogin(): void
     {
         if (Auth::check()) {
-            header('Location: /periodos');
+            header('Location: /');
             return;
         }
 
@@ -41,7 +41,7 @@ final class AuthController
     public function mostrarRegistro(): void
     {
         if (Auth::check()) {
-            header('Location: /periodos');
+            header('Location: /');
             return;
         }
 

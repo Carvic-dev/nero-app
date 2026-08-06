@@ -19,6 +19,23 @@ final class Disciplina
     }
 
     /**
+     * Todas as disciplinas do curso (todos os períodos), usada pra
+     * calcular a média geral no dashboard.
+     */
+    public static function allForCurso(int $cursoId): array
+    {
+        $stmt = Database::connection()->prepare(
+            'select d.* from disciplinas d
+             inner join periodos p on p.id = d.periodo_id
+             where p.curso_id = :curso_id
+             order by p.numero, d.nome'
+        );
+        $stmt->execute(['curso_id' => $cursoId]);
+
+        return $stmt->fetchAll();
+    }
+
+    /**
      * Busca a disciplina garantindo que ela pertence a um período do usuário.
      */
     public static function findForUser(int $id, int $userId): ?array
@@ -26,7 +43,8 @@ final class Disciplina
         $stmt = Database::connection()->prepare(
             'select d.* from disciplinas d
              inner join periodos p on p.id = d.periodo_id
-             where d.id = :id and p.user_id = :user_id'
+             inner join cursos c on c.id = p.curso_id
+             where d.id = :id and c.user_id = :user_id'
         );
         $stmt->execute(['id' => $id, 'user_id' => $userId]);
         $disciplina = $stmt->fetch();

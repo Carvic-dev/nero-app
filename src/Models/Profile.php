@@ -19,20 +19,18 @@ final class Profile
         return $profile ?: null;
     }
 
-    public static function upsert(int $userId, ?string $nome, ?string $instituicao, ?string $fotoPath): void
+    public static function upsert(int $userId, ?string $nome, ?string $fotoPath): void
     {
         $stmt = Database::connection()->prepare(
-            'insert into profiles (user_id, nome, instituicao, foto_path)
-             values (:user_id, :nome, :instituicao, :foto_path)
+            'insert into profiles (user_id, nome, foto_path)
+             values (:user_id, :nome, :foto_path)
              on conflict (user_id) do update set
                 nome = excluded.nome,
-                instituicao = excluded.instituicao,
                 foto_path = coalesce(excluded.foto_path, profiles.foto_path)'
         );
         $stmt->execute([
             'user_id' => $userId,
             'nome' => $nome,
-            'instituicao' => $instituicao,
             'foto_path' => $fotoPath,
         ]);
     }

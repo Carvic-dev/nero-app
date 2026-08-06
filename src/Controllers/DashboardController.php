@@ -1,0 +1,79 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use App\Core\Auth;
+use App\Core\Flash;
+use App\Core\View;
+use App\Models\Curso;
+use App\Models\Disciplina;
+use App\Models\Periodo;
+use App\Models\Profile;
+use App\Services\Boletim;
+
+final class DashboardController
+{
+    public function index(): void
+    {
+        $userId = (int) Auth::id();
+        $curso = Curso::findByUserId($userId);
+
+        if ($curso === null) {
+            Flash::set('erro', 'Cadastre seu curso pra começar.');
+            header('Location: /curso');
+            return;
+        }
+
+        $profile = Profile::findByUserId($userId);
+        $periodos = Periodo::allForCurso((int) $curso['id']);
+
+        $periodoAtual = null;
+        foreach ($periodos as $periodo) {
+            if ((int) $periodo['numero'] === (int) $curso['periodo_atual']) {
+                $periodoAtual = $periodo;
+                break;
+            }
+        }
+
+        $disciplinasAtuais = $periodoAtual !== null
+            ? Disciplina::allForPeriodo((int) $periodoAtual['id'])
+            : [];
+
+        $disciplinasAtuais = array_map(
+            static fn (array $disciplina) => $disciplina + ['status' => Boletim::status($disciplina)],
+            $disciplinasAtuais
+        );
+
+        $todasDisciplinas = Disciplina::allForCurso((int) $curso['id']);
+        $medias = [];
+        $emRisco = 0;
+
+        foreach ($todasDisciplinas as $disciplina) {
+            $status = Boletim::status($disciplina);
+
+            if ($status['media'] !== null) {
+                $medias[] = $status['media'];
+            }
+
+            if ($status['situacao'] === 'risco') {
+                $emRisco++;
+            }
+        }
+
+        $mediaGeral = count($medias) > 0 ? array_sum($medias) / count($medias) : null;
+
+        View::render('dashboard/mostrar', [
+            'titulo' => 'Início',
+            'curso' => $curso,
+            'profile' => $profile,
+            'periodoAtual' => $periodoAtual,
+            'disciplinasAtuais' => $disciplinasAtuais,
+            'mediaGeral' => $mediaGeral,
+            'totalDisciplinas' => count($todasDisciplinas),
+            'disciplinasComNota' => count($medias),
+            'emRisco' => $emRisco,
+        ]);
+    }
+}

@@ -2,7 +2,12 @@
 
 <div class="card">
     <h2>Nova disciplina</h2>
-    <p class="texto-suave"><?= htmlspecialchars($periodo['nome']) ?></p>
+    <p class="texto-suave">
+        <?= (int) $periodo['numero'] ?>º Período
+        <?php if ((int) $periodo['numero'] === (int) $periodo['periodo_atual']): ?>
+            <span class="badge badge--info">Atual</span>
+        <?php endif; ?>
+    </p>
     <?php
     $acao = '/periodos/' . $periodo['id'] . '/disciplinas';
     $textoBotao = 'Criar disciplina';

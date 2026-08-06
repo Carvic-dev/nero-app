@@ -3,14 +3,20 @@
 use App\Services\Boletim;
 
 require __DIR__ . '/../partials/flash.php';
+
+$atual = (int) $periodo['numero'] === (int) $periodo['periodo_atual'];
 ?>
 
 <div class="card">
-    <h2><?= htmlspecialchars($periodo['nome']) ?></h2>
-    <?php if (!empty($periodo['curso'])): ?>
-        <p class="texto-suave"><?= htmlspecialchars($periodo['curso']) ?></p>
-    <?php endif; ?>
-    <a class="btn--link" href="/periodos/<?= (int) $periodo['id'] ?>/editar">Editar período</a>
+    <div class="lista__item" style="border:none;padding:0;">
+        <h2 style="margin:0;"><?= (int) $periodo['numero'] ?>º Período</h2>
+        <?php if ($atual): ?>
+            <span class="badge badge--info">Atual</span>
+        <?php endif; ?>
+    </div>
+    <p class="texto-suave">
+        <?= htmlspecialchars($periodo['nome_curso']) ?><?php if (!empty($periodo['nome_instituicao'])): ?> · <?= htmlspecialchars($periodo['nome_instituicao']) ?><?php endif; ?>
+    </p>
 </div>
 
 <div class="card">

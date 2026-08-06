@@ -33,7 +33,6 @@ final class PerfilController
     {
         $userId = (int) Auth::id();
         $nome = trim((string) ($_POST['nome'] ?? '')) ?: null;
-        $instituicao = trim((string) ($_POST['instituicao'] ?? '')) ?: null;
 
         $fotoPath = $this->tratarUpload($userId);
 
@@ -42,7 +41,7 @@ final class PerfilController
             return;
         }
 
-        Profile::upsert($userId, $nome, $instituicao, $fotoPath);
+        Profile::upsert($userId, $nome, $fotoPath);
 
         Flash::set('sucesso', 'Perfil atualizado.');
         header('Location: /perfil');

@@ -2,14 +2,9 @@
 
 <div class="card centro">
     <?php if (!empty($profile['foto_path'])): ?>
-        <img src="<?= htmlspecialchars($profile['foto_path']) ?>" alt="Foto de perfil"
-             style="width:96px;height:96px;border-radius:50%;object-fit:cover;">
+        <img class="avatar" style="margin:0 auto;" src="<?= htmlspecialchars($profile['foto_path']) ?>" alt="Foto de perfil">
     <?php else: ?>
-        <div style="width:96px;height:96px;border-radius:50%;background:var(--cor-bg);
-                    display:flex;align-items:center;justify-content:center;margin:0 auto;
-                    color:var(--cor-texto-suave);font-size:1.6rem;">
-            <?= htmlspecialchars(strtoupper(substr($profile['nome'] ?? '?', 0, 1))) ?>
-        </div>
+        <div class="avatar" style="margin:0 auto;"><?= htmlspecialchars(strtoupper(substr($profile['nome'] ?? '?', 0, 1))) ?></div>
     <?php endif; ?>
 </div>
 
@@ -24,10 +19,6 @@
             <input type="text" id="nome" name="nome" value="<?= htmlspecialchars($profile['nome'] ?? '') ?>">
         </div>
         <div class="form-grupo">
-            <label for="instituicao">Instituição</label>
-            <input type="text" id="instituicao" name="instituicao" value="<?= htmlspecialchars($profile['instituicao'] ?? '') ?>">
-        </div>
-        <div class="form-grupo">
             <label for="foto">Foto</label>
             <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp">
             <small>JPG, PNG ou WEBP, até 3 MB.</small>
@@ -35,3 +26,5 @@
         <button class="btn" type="submit">Salvar</button>
     </form>
 </div>
+
+<a class="btn btn--secundario" href="/curso">Configurar curso e instituição</a>

@@ -7,6 +7,7 @@ namespace App\Controllers;
 use App\Core\Auth;
 use App\Core\Flash;
 use App\Core\View;
+use App\Models\Curso;
 use App\Models\CursoLivre;
 use App\Models\Periodo;
 
@@ -24,7 +25,7 @@ final class CursoLivreController
     {
         View::render('cursos_livres/novo', [
             'titulo' => 'Novo curso livre',
-            'periodos' => Periodo::allForUser((int) Auth::id()),
+            'periodos' => $this->periodosDoUsuario(),
         ]);
     }
 
@@ -63,7 +64,7 @@ final class CursoLivreController
         View::render('cursos_livres/editar', [
             'titulo' => 'Editar curso livre',
             'curso' => $curso,
-            'periodos' => Periodo::allForUser((int) Auth::id()),
+            'periodos' => $this->periodosDoUsuario(),
         ]);
     }
 
@@ -116,5 +117,12 @@ final class CursoLivreController
         $valor = trim((string) ($_POST[$campo] ?? ''));
 
         return $valor !== '' ? (int) $valor : null;
+    }
+
+    private function periodosDoUsuario(): array
+    {
+        $curso = Curso::findByUserId((int) Auth::id());
+
+        return $curso !== null ? Periodo::allForCurso((int) $curso['id']) : [];
     }
 }

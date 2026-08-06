@@ -29,7 +29,7 @@ $curso ??= null;
             <option value="">Nenhum</option>
             <?php foreach ($periodos as $periodo): ?>
                 <option value="<?= (int) $periodo['id'] ?>" <?= (int) ($curso['periodo_id'] ?? 0) === (int) $periodo['id'] ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($periodo['nome']) ?>
+                    <?= (int) $periodo['numero'] ?>º Período
                 </option>
             <?php endforeach; ?>
         </select>

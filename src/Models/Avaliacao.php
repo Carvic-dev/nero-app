@@ -51,7 +51,8 @@ final class Avaliacao
             'select a.* from avaliacoes a
              inner join disciplinas d on d.id = a.disciplina_id
              inner join periodos p on p.id = d.periodo_id
-             where a.id = :id and p.user_id = :user_id'
+             inner join cursos c on c.id = p.curso_id
+             where a.id = :id and c.user_id = :user_id'
         );
         $stmt->execute(['id' => $id, 'user_id' => $userId]);
         $avaliacao = $stmt->fetch();

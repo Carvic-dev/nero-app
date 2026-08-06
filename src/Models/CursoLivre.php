@@ -11,11 +11,11 @@ final class CursoLivre
     public static function allForUser(int $userId): array
     {
         $stmt = Database::connection()->prepare(
-            'select cl.*, p.nome as periodo_nome
+            "select cl.*, ('Período ' || p.numero) as periodo_nome
              from cursos_livres cl
              left join periodos p on p.id = cl.periodo_id
              where cl.user_id = :user_id
-             order by cl.data_realizacao desc nulls last, cl.id desc'
+             order by cl.data_realizacao desc nulls last, cl.id desc"
         );
         $stmt->execute(['user_id' => $userId]);
 

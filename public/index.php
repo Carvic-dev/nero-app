@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use App\Controllers\AuthController;
 use App\Controllers\AvaliacaoController;
+use App\Controllers\CursoController;
 use App\Controllers\CursoLivreController;
+use App\Controllers\DashboardController;
 use App\Controllers\DisciplinaController;
 use App\Controllers\PerfilController;
 use App\Controllers\PeriodoController;
@@ -36,13 +38,15 @@ $protegido = static fn (callable $handler): callable => static function (...$arg
 };
 
 $auth = new AuthController();
+$dashboard = new DashboardController();
+$curso = new CursoController();
 $perfil = new PerfilController();
 $periodo = new PeriodoController();
 $disciplina = new DisciplinaController();
 $avaliacao = new AvaliacaoController();
 $cursoLivre = new CursoLivreController();
 
-$router->get('/', fn () => header('Location: /periodos'));
+$router->get('/', $protegido([$dashboard, 'index']));
 
 $router->get('/login', [$auth, 'mostrarLogin']);
 $router->post('/login', [$auth, 'login']);
@@ -51,16 +55,14 @@ $router->post('/registro', [$auth, 'registrar']);
 $router->post('/logout', [$auth, 'logout']);
 $router->get('/logout', [$auth, 'logout']);
 
+$router->get('/curso', $protegido([$curso, 'mostrar']));
+$router->post('/curso', $protegido([$curso, 'salvar']));
+
 $router->get('/perfil', $protegido([$perfil, 'mostrar']));
 $router->post('/perfil', $protegido([$perfil, 'atualizar']));
 
 $router->get('/periodos', $protegido([$periodo, 'index']));
-$router->get('/periodos/novo', $protegido([$periodo, 'novo']));
-$router->post('/periodos', $protegido([$periodo, 'criar']));
 $router->get('/periodos/{id}', $protegido([$periodo, 'mostrar']));
-$router->get('/periodos/{id}/editar', $protegido([$periodo, 'editar']));
-$router->post('/periodos/{id}/editar', $protegido([$periodo, 'atualizar']));
-$router->post('/periodos/{id}/excluir', $protegido([$periodo, 'excluir']));
 
 $router->get('/periodos/{periodoId}/disciplinas/novo', $protegido([$disciplina, 'novo']));
 $router->post('/periodos/{periodoId}/disciplinas', $protegido([$disciplina, 'criar']));

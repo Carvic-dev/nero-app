@@ -1,0 +1,58 @@
+<?php require __DIR__ . '/../partials/flash.php'; ?>
+
+<div class="card dashboard-header">
+    <?php if (!empty($profile['foto_path'])): ?>
+        <img class="avatar" src="<?= htmlspecialchars($profile['foto_path']) ?>" alt="Foto de perfil">
+    <?php else: ?>
+        <div class="avatar"><?= htmlspecialchars(strtoupper(substr($profile['nome'] ?? $curso['nome_curso'], 0, 1))) ?></div>
+    <?php endif; ?>
+    <div class="dashboard-header__info">
+        <h2><?= !empty($profile['nome']) ? 'Olá, ' . htmlspecialchars($profile['nome']) : 'Olá!' ?></h2>
+        <p class="texto-suave">
+            <?= htmlspecialchars($curso['nome_curso']) ?><?php if (!empty($curso['nome_instituicao'])): ?> · <?= htmlspecialchars($curso['nome_instituicao']) ?><?php endif; ?>
+        </p>
+        <span class="badge badge--info">Período <?= (int) $curso['periodo_atual'] ?> de <?= (int) $curso['qtd_periodos'] ?></span>
+        <a class="btn--link" style="margin-left:8px;" href="/curso">Editar curso</a>
+    </div>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-tile stat-tile--media">
+        <span class="stat-tile__valor"><?= $mediaGeral !== null ? number_format($mediaGeral, 1) : '—' ?></span>
+        <span class="stat-tile__rotulo">Média geral</span>
+    </div>
+    <div class="stat-tile stat-tile--disciplinas">
+        <span class="stat-tile__valor"><?= $disciplinasComNota ?>/<?= $totalDisciplinas ?></span>
+        <span class="stat-tile__rotulo">Disciplinas com nota</span>
+    </div>
+    <div class="stat-tile stat-tile--risco <?= $emRisco === 0 ? 'stat-tile--zerado' : '' ?>">
+        <span class="stat-tile__valor"><?= $emRisco ?></span>
+        <span class="stat-tile__rotulo">Em risco</span>
+    </div>
+</div>
+
+<div class="card">
+    <h3><?= (int) $curso['periodo_atual'] ?>º Período · disciplinas atuais</h3>
+
+    <?php if (empty($disciplinasAtuais)): ?>
+        <p class="texto-suave">Você ainda não cadastrou disciplinas do período atual.</p>
+    <?php else: ?>
+        <ul class="lista">
+            <?php foreach ($disciplinasAtuais as $disciplina): ?>
+                <li class="lista__item">
+                    <a href="/disciplinas/<?= (int) $disciplina['id'] ?>">
+                        <strong><?= htmlspecialchars($disciplina['nome']) ?></strong>
+                        <div class="texto-suave">Média atual: <?= $disciplina['status']['media'] !== null ? number_format($disciplina['status']['media'], 2) : '—' ?></div>
+                    </a>
+                    <span class="badge badge--<?= $disciplina['status']['classe'] ?>"><?= $disciplina['status']['rotulo'] ?></span>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
+    <?php if ($periodoAtual !== null): ?>
+        <a class="btn--link" href="/periodos/<?= (int) $periodoAtual['id'] ?>/disciplinas/novo">+ Nova disciplina</a>
+    <?php endif; ?>
+</div>
+
+<a class="btn btn--secundario" href="/periodos">Ver todos os períodos</a>
