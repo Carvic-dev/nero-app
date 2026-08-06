@@ -2,7 +2,7 @@
 /** @var array|null $curso */
 $curso ??= null;
 ?>
-<form method="post" action="<?= htmlspecialchars($acao) ?>">
+<form method="post" action="<?= htmlspecialchars($acao) ?>" enctype="multipart/form-data">
     <?= \App\Core\Csrf::field() ?>
     <div class="form-grupo">
         <label for="nome_curso">Nome do curso</label>
@@ -34,6 +34,17 @@ $curso ??= null;
             <?php endforeach; ?>
         </select>
         <small>Opcional — em qual período do seu curso principal isso se encaixa.</small>
+    </div>
+    <div class="form-grupo">
+        <label for="certificado">Certificado (PDF)</label>
+        <?php if (!empty($curso['certificado_path'])): ?>
+            <p class="texto-suave" style="margin-bottom:8px;">
+                Já tem um certificado enviado —
+                <a href="<?= htmlspecialchars($curso['certificado_path']) ?>" target="_blank" rel="noopener">ver atual</a>.
+            </p>
+        <?php endif; ?>
+        <input type="file" id="certificado" name="certificado" accept="application/pdf">
+        <small>Opcional — até 5 MB. Enviar um novo substitui o anterior.</small>
     </div>
     <button class="btn" type="submit"><?= htmlspecialchars($textoBotao) ?></button>
 </form>

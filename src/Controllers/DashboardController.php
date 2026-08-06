@@ -50,6 +50,7 @@ final class DashboardController
         $todasDisciplinas = Disciplina::allForCurso((int) $curso['id']);
         $medias = [];
         $emRisco = 0;
+        $pendentes = 0;
 
         foreach ($todasDisciplinas as $disciplina) {
             $status = Boletim::status($disciplina);
@@ -60,6 +61,10 @@ final class DashboardController
 
             if ($status['situacao'] === 'risco') {
                 $emRisco++;
+            }
+
+            if ($status['situacao'] === 'reprovado') {
+                $pendentes++;
             }
         }
 
@@ -76,6 +81,7 @@ final class DashboardController
             'totalDisciplinas' => count($todasDisciplinas),
             'disciplinasComNota' => count($medias),
             'emRisco' => $emRisco,
+            'pendentes' => $pendentes,
             'progressoPercentual' => $progressoPercentual,
             'proximasAvaliacoes' => Avaliacao::proximasForCurso((int) $curso['id']),
         ]);

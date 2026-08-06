@@ -29,6 +29,9 @@
                             <?php endif; ?>
                         </div>
                     </a>
+                    <?php if (!empty($curso['certificado_path'])): ?>
+                        <a class="badge badge--info" href="<?= htmlspecialchars($curso['certificado_path']) ?>" target="_blank" rel="noopener">Certificado</a>
+                    <?php endif; ?>
                 </li>
             <?php endforeach; ?>
         </ul>

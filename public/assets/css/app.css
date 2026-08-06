@@ -545,7 +545,7 @@ textarea {
 
 .stat-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     margin-bottom: 16px;
 }
@@ -613,8 +613,17 @@ textarea {
     color: var(--cor-perigo);
 }
 
-.stat-tile--risco.stat-tile--zerado .stat-tile__valor,
-.stat-tile--risco.stat-tile--zerado .stat-tile__topo svg {
+.stat-tile--pendente {
+    background: #fde3b8;
+}
+
+.stat-tile--pendente .stat-tile__valor,
+.stat-tile--pendente .stat-tile__topo svg {
+    color: var(--cor-aviso);
+}
+
+.stat-tile--zerado .stat-tile__valor,
+.stat-tile--zerado .stat-tile__topo svg {
     color: var(--cor-texto-suave);
 }
 
@@ -756,6 +765,7 @@ textarea {
     }
 
     .stat-grid {
+        grid-template-columns: repeat(4, 1fr);
         gap: 18px;
         margin-bottom: 22px;
     }

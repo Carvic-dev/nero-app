@@ -122,7 +122,7 @@ final class Boletim
         if ($completa) {
             return $media >= $notaMinima
                 ? ['situacao' => 'aprovado', 'rotulo' => 'Aprovado', 'classe' => 'sucesso']
-                : ['situacao' => 'reprovado', 'rotulo' => 'Reprovado', 'classe' => 'perigo'];
+                : ['situacao' => 'reprovado', 'rotulo' => 'Pendente', 'classe' => 'perigo'];
         }
 
         if ($media >= $notaMinima) {

@@ -39,13 +39,14 @@ final class CursoLivre
         ?string $disciplinaRelacionada,
         ?int $cargaHoraria,
         ?string $dataRealizacao,
-        ?int $periodoId
+        ?int $periodoId,
+        ?string $certificadoPath = null
     ): int {
         $stmt = Database::connection()->prepare(
             'insert into cursos_livres
-                (user_id, nome_curso, disciplina_relacionada, carga_horaria, data_realizacao, periodo_id)
+                (user_id, nome_curso, disciplina_relacionada, carga_horaria, data_realizacao, periodo_id, certificado_path)
              values
-                (:user_id, :nome_curso, :disciplina_relacionada, :carga_horaria, :data_realizacao, :periodo_id)
+                (:user_id, :nome_curso, :disciplina_relacionada, :carga_horaria, :data_realizacao, :periodo_id, :certificado_path)
              returning id'
         );
         $stmt->execute([
@@ -55,6 +56,7 @@ final class CursoLivre
             'carga_horaria' => $cargaHoraria,
             'data_realizacao' => $dataRealizacao,
             'periodo_id' => $periodoId,
+            'certificado_path' => $certificadoPath,
         ]);
 
         return (int) $stmt->fetchColumn();
@@ -67,7 +69,8 @@ final class CursoLivre
         ?string $disciplinaRelacionada,
         ?int $cargaHoraria,
         ?string $dataRealizacao,
-        ?int $periodoId
+        ?int $periodoId,
+        ?string $certificadoPath = null
     ): void {
         $stmt = Database::connection()->prepare(
             'update cursos_livres set
@@ -75,7 +78,8 @@ final class CursoLivre
                 disciplina_relacionada = :disciplina_relacionada,
                 carga_horaria = :carga_horaria,
                 data_realizacao = :data_realizacao,
-                periodo_id = :periodo_id
+                periodo_id = :periodo_id,
+                certificado_path = coalesce(:certificado_path, certificado_path)
              where id = :id and user_id = :user_id'
         );
         $stmt->execute([
@@ -86,6 +90,7 @@ final class CursoLivre
             'carga_horaria' => $cargaHoraria,
             'data_realizacao' => $dataRealizacao,
             'periodo_id' => $periodoId,
+            'certificado_path' => $certificadoPath,
         ]);
     }
 

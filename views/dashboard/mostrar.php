@@ -40,6 +40,11 @@
         <span class="stat-tile__valor"><?= $emRisco ?></span>
         <span class="stat-tile__rotulo">Em risco</span>
     </div>
+    <div class="stat-tile stat-tile--pendente <?= $pendentes === 0 ? 'stat-tile--zerado' : '' ?>">
+        <div class="stat-tile__topo"><svg><use href="#icon-x-circle"/></svg></div>
+        <span class="stat-tile__valor"><?= $pendentes ?></span>
+        <span class="stat-tile__rotulo">Pendentes</span>
+    </div>
 </div>
 
 <?php if (!empty($proximasAvaliacoes)): ?>

@@ -13,6 +13,8 @@ use App\Models\Periodo;
 
 final class CursoLivreController
 {
+    private const TAMANHO_MAXIMO = 5 * 1024 * 1024; // 5 MB
+
     public function index(): void
     {
         View::render('cursos_livres/index', [
@@ -39,13 +41,21 @@ final class CursoLivreController
             return;
         }
 
+        $certificadoPath = $this->tratarCertificado();
+
+        if ($certificadoPath === false) {
+            header('Location: /cursos-livres/novo');
+            return;
+        }
+
         CursoLivre::create(
             (int) Auth::id(),
             $nomeCurso,
             $this->campoOpcional('disciplina_relacionada'),
             $this->intOpcional('carga_horaria'),
             $this->campoOpcional('data_realizacao'),
-            $this->intOpcional('periodo_id')
+            $this->intOpcional('periodo_id'),
+            $certificadoPath
         );
 
         header('Location: /cursos-livres');
@@ -86,6 +96,13 @@ final class CursoLivreController
             return;
         }
 
+        $certificadoPath = $this->tratarCertificado($curso['certificado_path'] ?? null);
+
+        if ($certificadoPath === false) {
+            header('Location: /cursos-livres/' . $id . '/editar');
+            return;
+        }
+
         CursoLivre::update(
             (int) $id,
             (int) Auth::id(),
@@ -93,7 +110,8 @@ final class CursoLivreController
             $this->campoOpcional('disciplina_relacionada'),
             $this->intOpcional('carga_horaria'),
             $this->campoOpcional('data_realizacao'),
-            $this->intOpcional('periodo_id')
+            $this->intOpcional('periodo_id'),
+            $certificadoPath
         );
 
         header('Location: /cursos-livres');
@@ -124,5 +142,43 @@ final class CursoLivreController
         $curso = Curso::findByUserId((int) Auth::id());
 
         return $curso !== null ? Periodo::allForCurso((int) $curso['id']) : [];
+    }
+
+    /**
+     * Retorna o caminho relativo do novo certificado, null se nenhum arquivo
+     * foi enviado, ou false se o upload for inválido (erro já sinalizado).
+     */
+    private function tratarCertificado(?string $caminhoAnterior = null): string|false|null
+    {
+        $arquivo = $_FILES['certificado'] ?? null;
+
+        if (!$arquivo || $arquivo['error'] === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+
+        if ($arquivo['error'] !== UPLOAD_ERR_OK) {
+            Flash::set('erro', 'Não foi possível enviar o certificado.');
+            return false;
+        }
+
+        if ($arquivo['size'] > self::TAMANHO_MAXIMO) {
+            Flash::set('erro', 'O certificado deve ter no máximo 5 MB.');
+            return false;
+        }
+
+        if ((mime_content_type($arquivo['tmp_name']) ?: '') !== 'application/pdf') {
+            Flash::set('erro', 'O certificado precisa ser um arquivo PDF.');
+            return false;
+        }
+
+        $diretorio = __DIR__ . '/../../public/uploads';
+        $nomeArquivo = 'certificado-' . bin2hex(random_bytes(8)) . '.pdf';
+        move_uploaded_file($arquivo['tmp_name'], $diretorio . '/' . $nomeArquivo);
+
+        if ($caminhoAnterior !== null) {
+            @unlink(__DIR__ . '/../../public' . $caminhoAnterior);
+        }
+
+        return '/uploads/' . $nomeArquivo;
     }
 }
