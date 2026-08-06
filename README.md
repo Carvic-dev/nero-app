@@ -179,6 +179,32 @@ php -S localhost:8000 -t public public/index.php
 
 Acesse `http://localhost:8000` — a primeira tela redireciona pro login/registro.
 
+## Deploy
+
+O app não roda em plataformas serverless (Vercel e afins) — depende de
+sessão de arquivo e não tem PHP nativo lá. Precisa de um host que rode um
+container/processo PHP contínuo. O `Dockerfile` na raiz cobre isso (PHP 8.3 +
+Apache + `pdo_pgsql`, servindo `public/` como document root).
+
+**Render** (recomendado, tier free sem cartão de crédito):
+
+1. New → Web Service → conecta o repositório no GitHub.
+2. Runtime: Docker (o Render detecta o `Dockerfile` sozinho).
+3. Em Environment, adiciona as mesmas variáveis do `.env.example`:
+   `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`.
+4. Deploy. O serviço free "dorme" após 15 min sem acesso e leva ~1 min pra
+   acordar no próximo request — normal, não é erro.
+
+Funciona do mesmo jeito em qualquer host que suba a partir de um
+`Dockerfile` (Railway, Fly.io, um VPS com Docker, etc.) — só variam os passos
+de configurar as variáveis de ambiente na interface de cada um.
+
+> Sessão de login funciona normalmente (é um único container rodando o
+> tempo todo, não serverless). O que **não** persiste entre reinícios/redeploys
+> é a foto de perfil, que hoje é salva em `public/uploads/` — arquivo
+> local sem disco persistente. Ver "Limitações conhecidas" no fim deste
+> documento.
+
 ## Rotas
 
 | Método | Rota | Descrição |
@@ -206,3 +232,7 @@ Acesse `http://localhost:8000` — a primeira tela redireciona pro login/registr
   cursando duas graduações em paralelo.
 - Testado manualmente ponta a ponta contra um banco Supabase real; não há
   suíte de testes automatizados ainda.
+- Foto de perfil é salva em disco local (`public/uploads/`). Em hosts sem
+  disco persistente (a maioria dos tiers free), ela some no próximo
+  redeploy/reinício. Solução planejada: mover pra Supabase Storage, já que o
+  projeto já depende do Supabase pro banco.

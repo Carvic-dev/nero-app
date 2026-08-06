@@ -1,0 +1,5 @@
+.env
+.git
+vendor/
+public/uploads/*
+!public/uploads/.gitkeep
