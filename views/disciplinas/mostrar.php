@@ -14,18 +14,6 @@
         <?php endif; ?>
     </p>
 
-    <?php if ($status['necessaria_restante'] !== null): ?>
-        <p>
-            Você precisa de média
-            <strong><?= number_format($status['necessaria_restante'], 2) ?></strong>
-            nas avaliações restantes pra passar.
-        </p>
-    <?php elseif ($status['situacao'] === 'em_dia' || $status['situacao'] === 'em_andamento'): ?>
-        <p class="texto-suave">
-            Informe quantas avaliações a disciplina terá (na edição) pra calcular quanto falta pra passar.
-        </p>
-    <?php endif; ?>
-
     <a class="btn--link" href="/disciplinas/<?= (int) $disciplina['id'] ?>/editar">Editar disciplina</a>
 </div>
 
@@ -65,68 +53,33 @@
     <?php endif; ?>
 </div>
 
+<?php
+$temNotas = $status['quantidade_avaliacoes'] > 0;
+$concluida = in_array($status['situacao'], ['aprovado', 'reprovado'], true);
+?>
 <div class="card">
-    <h3>Simular nota</h3>
-    <p class="texto-suave">Veja como uma nota hipotética mudaria sua média, sem salvar nada.</p>
-    <div class="form-grupo">
-        <label for="sim_nota">Nota hipotética</label>
-        <input type="number" id="sim_nota" step="0.01" min="0" max="10" placeholder="Ex: 8.5">
-    </div>
-    <?php if (!empty($disciplina['usa_peso'])): ?>
-        <div class="form-grupo">
-            <label for="sim_peso">Peso</label>
-            <input type="number" id="sim_peso" step="0.01" min="0.01" value="1">
+    <h3>Quanto falta pra passar</h3>
+
+    <?php if (!$temNotas): ?>
+        <div class="vazio">
+            <svg><use href="#icon-inbox"/></svg>
+            <p>Cadastre suas notas pra ter acesso à simulação.</p>
         </div>
+    <?php elseif ($concluida): ?>
+        <p class="texto-suave">Todas as avaliações previstas já foram lançadas — confira a situação final no topo da página.</p>
+    <?php elseif ($status['necessaria_restante'] !== null): ?>
+        <p>
+            Com base nas notas que você já lançou, você precisa de média
+            <strong><?= number_format($status['necessaria_restante'], 2) ?></strong>
+            nas avaliações restantes pra passar.
+        </p>
+        <?php if ($status['situacao'] === 'risco'): ?>
+            <p class="texto-suave">Essa média está acima do máximo possível (10) — dificilmente dá pra alcançar só com as avaliações que faltam.</p>
+        <?php endif; ?>
+    <?php else: ?>
+        <p class="texto-suave">Informe quantas avaliações a disciplina terá (na edição) pra calcular quanto falta pra passar.</p>
     <?php endif; ?>
-    <p>Média simulada: <strong id="sim_resultado">—</strong></p>
 </div>
-
-<script>
-(function () {
-    var avaliacoesLancadas = <?= json_encode(array_values(array_map(
-        static fn (array $a) => ['nota' => (float) $a['nota'], 'peso' => (float) $a['peso']],
-        array_filter($avaliacoes, static fn (array $a) => $a['nota'] !== null)
-    ))) ?>;
-    var usaPeso = <?= !empty($disciplina['usa_peso']) ? 'true' : 'false' ?>;
-
-    function simular() {
-        var notaCampo = document.getElementById('sim_nota');
-        var pesoCampo = document.getElementById('sim_peso');
-        var resultado = document.getElementById('sim_resultado');
-        var nota = parseFloat(notaCampo.value);
-
-        if (isNaN(nota)) {
-            resultado.textContent = '—';
-            return;
-        }
-
-        var peso = usaPeso && pesoCampo && pesoCampo.value !== '' ? parseFloat(pesoCampo.value) : 1;
-        if (isNaN(peso) || peso <= 0) {
-            peso = 1;
-        }
-
-        var somaNotaPeso = 0;
-        var somaPeso = 0;
-
-        avaliacoesLancadas.forEach(function (a) {
-            var p = usaPeso ? a.peso : 1;
-            somaNotaPeso += a.nota * p;
-            somaPeso += p;
-        });
-
-        somaNotaPeso += nota * peso;
-        somaPeso += peso;
-
-        resultado.textContent = (somaNotaPeso / somaPeso).toFixed(2);
-    }
-
-    document.getElementById('sim_nota').addEventListener('input', simular);
-    var pesoCampo = document.getElementById('sim_peso');
-    if (pesoCampo) {
-        pesoCampo.addEventListener('input', simular);
-    }
-})();
-</script>
 
 <div class="card">
     <h3>Lançar ou agendar avaliação</h3>
