@@ -587,7 +587,7 @@ textarea {
 }
 
 .stat-tile--media {
-    background: var(--cor-primaria-pastel);
+    background: #e2d9fa;
 }
 
 .stat-tile--media .stat-tile__valor,
@@ -596,7 +596,7 @@ textarea {
 }
 
 .stat-tile--disciplinas {
-    background: var(--cor-sucesso-pastel);
+    background: #cdf1da;
 }
 
 .stat-tile--disciplinas .stat-tile__valor,
@@ -605,7 +605,7 @@ textarea {
 }
 
 .stat-tile--risco {
-    background: var(--cor-perigo-pastel);
+    background: #fad3cf;
 }
 
 .stat-tile--risco .stat-tile__valor,
