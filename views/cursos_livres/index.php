@@ -4,7 +4,10 @@
     <h2>Cursos livres</h2>
 
     <?php if (empty($cursos)): ?>
-        <p class="texto-suave">Nenhum curso livre cadastrado ainda.</p>
+        <div class="vazio">
+            <svg><use href="#icon-inbox"/></svg>
+            <p>Nenhum curso livre cadastrado ainda.</p>
+        </div>
     <?php else: ?>
         <ul class="lista">
             <?php foreach ($cursos as $curso): ?>

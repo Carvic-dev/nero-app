@@ -35,7 +35,7 @@ final class AuthController
         }
 
         Auth::login((int) $user['id']);
-        header('Location: /periodos');
+        header('Location: /');
     }
 
     public function mostrarRegistro(): void
@@ -81,7 +81,7 @@ final class AuthController
         $userId = User::create($email, password_hash($senha, PASSWORD_DEFAULT));
 
         Auth::login($userId);
-        header('Location: /periodos');
+        header('Location: /');
     }
 
     public function logout(): void

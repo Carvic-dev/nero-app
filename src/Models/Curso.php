@@ -26,15 +26,16 @@ final class Curso
         string $nomeCurso,
         ?string $nomeInstituicao,
         int $qtdPeriodos,
-        int $periodoAtual
+        int $periodoAtual,
+        float $notaMinimaPadrao
     ): int {
         $pdo = Database::connection();
         $pdo->beginTransaction();
 
         try {
             $stmt = $pdo->prepare(
-                'insert into cursos (user_id, nome_curso, nome_instituicao, qtd_periodos, periodo_atual)
-                 values (:user_id, :nome_curso, :nome_instituicao, :qtd_periodos, :periodo_atual)
+                'insert into cursos (user_id, nome_curso, nome_instituicao, qtd_periodos, periodo_atual, nota_minima_padrao)
+                 values (:user_id, :nome_curso, :nome_instituicao, :qtd_periodos, :periodo_atual, :nota_minima_padrao)
                  returning id'
             );
             $stmt->execute([
@@ -43,6 +44,7 @@ final class Curso
                 'nome_instituicao' => $nomeInstituicao,
                 'qtd_periodos' => $qtdPeriodos,
                 'periodo_atual' => $periodoAtual,
+                'nota_minima_padrao' => $notaMinimaPadrao,
             ]);
             $cursoId = (int) $stmt->fetchColumn();
 
@@ -66,7 +68,8 @@ final class Curso
         string $nomeCurso,
         ?string $nomeInstituicao,
         int $qtdPeriodos,
-        int $periodoAtual
+        int $periodoAtual,
+        float $notaMinimaPadrao
     ): void {
         $pdo = Database::connection();
         $pdo->beginTransaction();
@@ -86,7 +89,8 @@ final class Curso
                     nome_curso = :nome_curso,
                     nome_instituicao = :nome_instituicao,
                     qtd_periodos = :qtd_periodos,
-                    periodo_atual = :periodo_atual
+                    periodo_atual = :periodo_atual,
+                    nota_minima_padrao = :nota_minima_padrao
                  where id = :id and user_id = :user_id'
             );
             $stmt->execute([
@@ -96,6 +100,7 @@ final class Curso
                 'nome_instituicao' => $nomeInstituicao,
                 'qtd_periodos' => $qtdPeriodos,
                 'periodo_atual' => $periodoAtual,
+                'nota_minima_padrao' => $notaMinimaPadrao,
             ]);
 
             $pdo->commit();

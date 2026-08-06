@@ -71,6 +71,7 @@ create table cursos (
     nome_curso text not null,
     qtd_periodos integer not null check (qtd_periodos > 0),
     periodo_atual integer not null default 1 check (periodo_atual > 0),
+    nota_minima_padrao numeric(4,2) not null default 6.00 check (nota_minima_padrao > 0 and nota_minima_padrao <= 10),
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now(),
     constraint chk_periodo_atual_dentro_do_curso check (periodo_atual <= qtd_periodos)

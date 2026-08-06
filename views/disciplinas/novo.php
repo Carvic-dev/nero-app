@@ -11,6 +11,7 @@
     <?php
     $acao = '/periodos/' . $periodo['id'] . '/disciplinas';
     $textoBotao = 'Criar disciplina';
+    $disciplina = ['nota_minima' => $periodo['nota_minima_padrao']];
     require __DIR__ . '/_form.php';
     ?>
 </div>

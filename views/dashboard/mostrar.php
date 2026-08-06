@@ -11,21 +11,26 @@
         <p class="texto-suave">
             <?= htmlspecialchars($curso['nome_curso']) ?><?php if (!empty($curso['nome_instituicao'])): ?> · <?= htmlspecialchars($curso['nome_instituicao']) ?><?php endif; ?>
         </p>
-        <span class="badge badge--info">Período <?= (int) $curso['periodo_atual'] ?> de <?= (int) $curso['qtd_periodos'] ?></span>
-        <a class="btn--link" style="margin-left:8px;" href="/curso">Editar curso</a>
+        <div class="dashboard-header__meta">
+            <span class="badge badge--info">Período <?= (int) $curso['periodo_atual'] ?> de <?= (int) $curso['qtd_periodos'] ?></span>
+            <a class="btn--link" href="/curso">Editar curso</a>
+        </div>
     </div>
 </div>
 
 <div class="stat-grid">
     <div class="stat-tile stat-tile--media">
+        <div class="stat-tile__topo"><svg><use href="#icon-trending-up"/></svg></div>
         <span class="stat-tile__valor"><?= $mediaGeral !== null ? number_format($mediaGeral, 1) : '—' ?></span>
         <span class="stat-tile__rotulo">Média geral</span>
     </div>
     <div class="stat-tile stat-tile--disciplinas">
+        <div class="stat-tile__topo"><svg><use href="#icon-check-circle"/></svg></div>
         <span class="stat-tile__valor"><?= $disciplinasComNota ?>/<?= $totalDisciplinas ?></span>
         <span class="stat-tile__rotulo">Disciplinas com nota</span>
     </div>
     <div class="stat-tile stat-tile--risco <?= $emRisco === 0 ? 'stat-tile--zerado' : '' ?>">
+        <div class="stat-tile__topo"><svg><use href="#icon-alert-triangle"/></svg></div>
         <span class="stat-tile__valor"><?= $emRisco ?></span>
         <span class="stat-tile__rotulo">Em risco</span>
     </div>
@@ -35,7 +40,10 @@
     <h3><?= (int) $curso['periodo_atual'] ?>º Período · disciplinas atuais</h3>
 
     <?php if (empty($disciplinasAtuais)): ?>
-        <p class="texto-suave">Você ainda não cadastrou disciplinas do período atual.</p>
+        <div class="vazio">
+            <svg><use href="#icon-inbox"/></svg>
+            <p>Você ainda não cadastrou disciplinas do período atual.</p>
+        </div>
     <?php else: ?>
         <ul class="lista">
             <?php foreach ($disciplinasAtuais as $disciplina): ?>

@@ -31,6 +31,12 @@
                    value="<?= htmlspecialchars((string) ($curso['periodo_atual'] ?? 1)) ?>" required>
             <small>Os demais períodos (1º ao último) ficam disponíveis pra cadastrar disciplinas já cursadas.</small>
         </div>
+        <div class="form-grupo">
+            <label for="nota_minima_padrao">Nota mínima padrão para aprovação</label>
+            <input type="number" id="nota_minima_padrao" name="nota_minima_padrao" step="0.01" min="0.01" max="10"
+                   value="<?= htmlspecialchars((string) ($curso['nota_minima_padrao'] ?? '6.00')) ?>" required>
+            <small>Usada pra pré-preencher a nota mínima ao cadastrar uma disciplina nova — dá pra ajustar em cada uma.</small>
+        </div>
         <button class="btn" type="submit"><?= $curso === null ? 'Cadastrar curso' : 'Salvar alterações' ?></button>
     </form>
 </div>

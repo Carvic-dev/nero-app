@@ -23,7 +23,10 @@ $atual = (int) $periodo['numero'] === (int) $periodo['periodo_atual'];
     <h3>Disciplinas</h3>
 
     <?php if (empty($disciplinas)): ?>
-        <p class="texto-suave">Nenhuma disciplina cadastrada neste período.</p>
+        <div class="vazio">
+            <svg><use href="#icon-inbox"/></svg>
+            <p>Nenhuma disciplina cadastrada neste período.</p>
+        </div>
     <?php else: ?>
         <ul class="lista">
             <?php foreach ($disciplinas as $disciplina): ?>

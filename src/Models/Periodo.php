@@ -26,7 +26,7 @@ final class Periodo
     public static function find(int $id, int $userId): ?array
     {
         $stmt = Database::connection()->prepare(
-            'select p.*, c.nome_curso, c.nome_instituicao, c.periodo_atual
+            'select p.*, c.nome_curso, c.nome_instituicao, c.periodo_atual, c.nota_minima_padrao
              from periodos p
              inner join cursos c on c.id = p.curso_id
              where p.id = :id and c.user_id = :user_id'

@@ -33,7 +33,10 @@
     <h3>Avaliações</h3>
 
     <?php if (empty($avaliacoes)): ?>
-        <p class="texto-suave">Nenhuma avaliação lançada ainda.</p>
+        <div class="vazio">
+            <svg><use href="#icon-inbox"/></svg>
+            <p>Nenhuma avaliação lançada ainda.</p>
+        </div>
     <?php else: ?>
         <ul class="lista">
             <?php foreach ($avaliacoes as $avaliacao): ?>
