@@ -2,7 +2,7 @@
 
 <div class="auth-caixa">
     <div class="auth-marca">
-        <span class="marca__selo marca__selo--grande">N</span>
+        <span class="marca__selo marca__selo--grande"><svg class="nav-icone"><use href="#icon-calendar"/></svg></span>
         <h1 class="auth-titulo">Comece agora</h1>
         <p class="texto-suave">Organize períodos, disciplinas e notas em um só lugar.</p>
     </div>

@@ -9,7 +9,7 @@ $links = [
     ['href' => '/', 'label' => 'Início', 'icone' => 'home', 'ativo' => $rota === '/'],
     ['href' => '/periodos', 'label' => 'Períodos', 'icone' => 'calendar', 'ativo' => str_starts_with($rota, '/periodos') || str_starts_with($rota, '/disciplinas')],
     ['href' => '/cursos-livres', 'label' => 'Cursos livres', 'icone' => 'book', 'ativo' => str_starts_with($rota, '/cursos-livres')],
-    ['href' => '/perfil', 'label' => 'Perfil', 'icone' => 'user', 'ativo' => str_starts_with($rota, '/perfil') || str_starts_with($rota, '/curso')],
+    ['href' => '/perfil', 'label' => 'Perfil', 'icone' => 'user', 'ativo' => str_starts_with($rota, '/perfil') || $rota === '/curso'],
 ];
 ?>
 <!doctype html>
@@ -60,7 +60,7 @@ $links = [
     <?php if ($logado): ?>
         <aside class="sidebar">
             <div class="marca">
-                <span class="marca__selo">N</span>
+                <span class="marca__selo"><svg class="nav-icone"><use href="#icon-calendar"/></svg></span>
                 <span class="marca__texto">Nero</span>
             </div>
             <nav class="sidebar__nav">
@@ -82,7 +82,7 @@ $links = [
         <?php if (!($paginaAuth ?? false)): ?>
             <header class="topbar">
                 <div class="marca">
-                    <span class="marca__selo">N</span>
+                    <span class="marca__selo"><svg class="nav-icone"><use href="#icon-calendar"/></svg></span>
                     <span class="marca__texto">Nero</span>
                 </div>
                 <?php if ($logado): ?>
