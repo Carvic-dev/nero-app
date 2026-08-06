@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Core;
+
+final class Flash
+{
+    public static function set(string $type, string $message): void
+    {
+        $_SESSION['flash'][$type] = $message;
+    }
+
+    public static function get(string $type): ?string
+    {
+        $message = $_SESSION['flash'][$type] ?? null;
+        unset($_SESSION['flash'][$type]);
+
+        return $message;
+    }
+}
