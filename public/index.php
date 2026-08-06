@@ -8,6 +8,7 @@ use App\Controllers\CursoController;
 use App\Controllers\CursoLivreController;
 use App\Controllers\DashboardController;
 use App\Controllers\DisciplinaController;
+use App\Controllers\HistoricoController;
 use App\Controllers\PerfilController;
 use App\Controllers\PeriodoController;
 use App\Core\Auth;
@@ -45,6 +46,7 @@ $periodo = new PeriodoController();
 $disciplina = new DisciplinaController();
 $avaliacao = new AvaliacaoController();
 $cursoLivre = new CursoLivreController();
+$historico = new HistoricoController();
 
 $router->get('/', $protegido([$dashboard, 'index']));
 
@@ -64,6 +66,8 @@ $router->post('/perfil', $protegido([$perfil, 'atualizar']));
 $router->get('/periodos', $protegido([$periodo, 'index']));
 $router->get('/periodos/{id}', $protegido([$periodo, 'mostrar']));
 
+$router->get('/historico', $protegido([$historico, 'index']));
+
 $router->get('/periodos/{periodoId}/disciplinas/novo', $protegido([$disciplina, 'novo']));
 $router->post('/periodos/{periodoId}/disciplinas', $protegido([$disciplina, 'criar']));
 $router->get('/disciplinas/{id}', $protegido([$disciplina, 'mostrar']));
@@ -72,6 +76,8 @@ $router->post('/disciplinas/{id}/editar', $protegido([$disciplina, 'atualizar'])
 $router->post('/disciplinas/{id}/excluir', $protegido([$disciplina, 'excluir']));
 
 $router->post('/disciplinas/{disciplinaId}/avaliacoes', $protegido([$avaliacao, 'criar']));
+$router->get('/avaliacoes/{id}/editar', $protegido([$avaliacao, 'editar']));
+$router->post('/avaliacoes/{id}/editar', $protegido([$avaliacao, 'atualizar']));
 $router->post('/avaliacoes/{id}/excluir', $protegido([$avaliacao, 'excluir']));
 
 $router->get('/cursos-livres', $protegido([$cursoLivre, 'index']));

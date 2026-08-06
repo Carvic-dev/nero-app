@@ -15,6 +15,12 @@
             <span class="badge badge--info">Período <?= (int) $curso['periodo_atual'] ?> de <?= (int) $curso['qtd_periodos'] ?></span>
             <a class="btn--link" href="/curso">Editar curso</a>
         </div>
+        <div class="progresso">
+            <div class="progresso__trilha">
+                <div class="progresso__preenchido" style="width: <?= $progressoPercentual ?>%;"></div>
+            </div>
+            <span class="progresso__rotulo"><?= $progressoPercentual ?>% do curso</span>
+        </div>
     </div>
 </div>
 
@@ -35,6 +41,27 @@
         <span class="stat-tile__rotulo">Em risco</span>
     </div>
 </div>
+
+<?php if (!empty($proximasAvaliacoes)): ?>
+<div class="card">
+    <h3><svg class="nav-icone" style="vertical-align:-4px; margin-right:6px; color:var(--cor-primaria);"><use href="#icon-calendar"/></svg>Próximas avaliações</h3>
+    <ul class="lista">
+        <?php foreach ($proximasAvaliacoes as $avaliacao): ?>
+            <li class="lista__item">
+                <a href="/disciplinas/<?= (int) $avaliacao['disciplina_id'] ?>">
+                    <strong><?= htmlspecialchars($avaliacao['nome']) ?></strong>
+                    <div class="texto-suave"><?= htmlspecialchars($avaliacao['disciplina_nome']) ?></div>
+                </a>
+                <?php if (!empty($avaliacao['data_avaliacao'])): ?>
+                    <span class="badge badge--aviso"><?= (new DateTimeImmutable($avaliacao['data_avaliacao']))->format('d/m') ?></span>
+                <?php else: ?>
+                    <span class="badge badge--aviso">Sem data</span>
+                <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</div>
+<?php endif; ?>
 
 <div class="card">
     <h3><?= (int) $curso['periodo_atual'] ?>º Período · disciplinas atuais</h3>
@@ -63,4 +90,7 @@
     <?php endif; ?>
 </div>
 
-<a class="btn btn--secundario" href="/periodos">Ver todos os períodos</a>
+<div style="display:flex; gap:10px;">
+    <a class="btn btn--secundario" href="/periodos">Ver todos os períodos</a>
+    <a class="btn btn--secundario" href="/historico">Histórico completo</a>
+</div>

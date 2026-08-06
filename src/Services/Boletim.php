@@ -23,11 +23,17 @@ final class Boletim
 
         $somaNotaPeso = 0.0;
         $somaPeso = 0.0;
+        $quantidadeLancadas = 0;
 
         foreach ($avaliacoes as $avaliacao) {
+            if ($avaliacao['nota'] === null) {
+                continue;
+            }
+
             $peso = $usaPeso ? (float) $avaliacao['peso'] : 1.0;
             $somaNotaPeso += (float) $avaliacao['nota'] * $peso;
             $somaPeso += $peso;
+            $quantidadeLancadas++;
         }
 
         $media = $somaPeso > 0 ? $somaNotaPeso / $somaPeso : null;
@@ -38,7 +44,7 @@ final class Boletim
             $notaMinima,
             $somaNotaPeso,
             $somaPeso,
-            count($avaliacoes)
+            $quantidadeLancadas
         );
 
         $completa = $unidadesRestantes !== null && $unidadesRestantes <= 0;
@@ -47,8 +53,8 @@ final class Boletim
             'media' => $media,
             'nota_minima' => $notaMinima,
             'necessaria_restante' => $necessariaRestante,
-            'quantidade_avaliacoes' => count($avaliacoes),
-            ...self::classificar($media, $notaMinima, $necessariaRestante, $completa, count($avaliacoes) > 0),
+            'quantidade_avaliacoes' => $quantidadeLancadas,
+            ...self::classificar($media, $notaMinima, $necessariaRestante, $completa, $quantidadeLancadas > 0),
         ];
     }
 

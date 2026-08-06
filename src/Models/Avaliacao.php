@@ -22,7 +22,7 @@ final class Avaliacao
     public static function create(
         int $disciplinaId,
         string $nome,
-        float $nota,
+        ?float $nota,
         float $peso,
         ?string $dataAvaliacao
     ): int {
@@ -39,6 +39,26 @@ final class Avaliacao
         ]);
 
         return (int) $stmt->fetchColumn();
+    }
+
+    public static function update(
+        int $id,
+        string $nome,
+        ?float $nota,
+        float $peso,
+        ?string $dataAvaliacao
+    ): void {
+        $stmt = Database::connection()->prepare(
+            'update avaliacoes set nome = :nome, nota = :nota, peso = :peso, data_avaliacao = :data_avaliacao
+             where id = :id'
+        );
+        $stmt->execute([
+            'id' => $id,
+            'nome' => $nome,
+            'nota' => $nota,
+            'peso' => $peso,
+            'data_avaliacao' => $dataAvaliacao,
+        ]);
     }
 
     /**
@@ -58,6 +78,28 @@ final class Avaliacao
         $avaliacao = $stmt->fetch();
 
         return $avaliacao ?: null;
+    }
+
+    /**
+     * Avaliações ainda sem nota (agendadas, não realizadas/corrigidas),
+     * do curso inteiro — usado no card "Próximas avaliações" do dashboard.
+     */
+    public static function proximasForCurso(int $cursoId, int $limite = 5): array
+    {
+        $stmt = Database::connection()->prepare(
+            'select a.*, d.nome as disciplina_nome, d.id as disciplina_id
+             from avaliacoes a
+             inner join disciplinas d on d.id = a.disciplina_id
+             inner join periodos p on p.id = d.periodo_id
+             where p.curso_id = :curso_id and a.nota is null
+             order by a.data_avaliacao nulls last, a.id
+             limit :limite'
+        );
+        $stmt->bindValue('curso_id', $cursoId, \PDO::PARAM_INT);
+        $stmt->bindValue('limite', $limite, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
     }
 
     public static function delete(int $id): void

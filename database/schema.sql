@@ -130,12 +130,15 @@ for each row execute function set_updated_at();
 -- avaliacoes: notas lançadas dentro de uma disciplina
 --   peso é ignorado na média quando disciplinas.usa_peso = false
 --   (a aplicação trata peso = 1 pra todas as avaliações nesse caso)
+--   nota fica null quando a avaliação foi só agendada (ainda não
+--   realizada/corrigida) — nesse estado ela entra em "próximas
+--   avaliações" e não conta na média até ganhar uma nota
 -- ---------------------------------------------------------------------
 create table avaliacoes (
     id bigserial primary key,
     disciplina_id bigint not null references disciplinas(id) on delete cascade,
     nome text not null,
-    nota numeric(4,2) not null,
+    nota numeric(4,2),
     peso numeric(6,2) not null default 1,
     data_avaliacao date,
     created_at timestamptz not null default now(),

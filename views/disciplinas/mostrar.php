@@ -44,7 +44,7 @@
                     <div>
                         <strong><?= htmlspecialchars($avaliacao['nome']) ?></strong>
                         <div class="texto-suave">
-                            Nota <?= number_format((float) $avaliacao['nota'], 2) ?>
+                            <?= $avaliacao['nota'] !== null ? 'Nota ' . number_format((float) $avaliacao['nota'], 2) : 'Ainda sem nota' ?>
                             <?php if (!empty($disciplina['usa_peso'])): ?>
                                 · peso <?= number_format((float) $avaliacao['peso'], 2) ?>
                             <?php endif; ?>
@@ -53,11 +53,12 @@
                             <?php endif; ?>
                         </div>
                     </div>
-                    <form method="post" action="/avaliacoes/<?= (int) $avaliacao['id'] ?>/excluir"
-                          onsubmit="return confirm('Excluir esta avaliação?');">
-                        <?= \App\Core\Csrf::field() ?>
-                        <button class="btn--link" type="submit" style="color:var(--cor-perigo);">Excluir</button>
-                    </form>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <?php if ($avaliacao['nota'] === null): ?>
+                            <span class="badge badge--aviso">Agendada</span>
+                        <?php endif; ?>
+                        <a class="btn--link" href="/avaliacoes/<?= (int) $avaliacao['id'] ?>/editar">Editar</a>
+                    </div>
                 </li>
             <?php endforeach; ?>
         </ul>
@@ -65,7 +66,71 @@
 </div>
 
 <div class="card">
-    <h3>Lançar nota</h3>
+    <h3>Simular nota</h3>
+    <p class="texto-suave">Veja como uma nota hipotética mudaria sua média, sem salvar nada.</p>
+    <div class="form-grupo">
+        <label for="sim_nota">Nota hipotética</label>
+        <input type="number" id="sim_nota" step="0.01" min="0" max="10" placeholder="Ex: 8.5">
+    </div>
+    <?php if (!empty($disciplina['usa_peso'])): ?>
+        <div class="form-grupo">
+            <label for="sim_peso">Peso</label>
+            <input type="number" id="sim_peso" step="0.01" min="0.01" value="1">
+        </div>
+    <?php endif; ?>
+    <p>Média simulada: <strong id="sim_resultado">—</strong></p>
+</div>
+
+<script>
+(function () {
+    var avaliacoesLancadas = <?= json_encode(array_values(array_map(
+        static fn (array $a) => ['nota' => (float) $a['nota'], 'peso' => (float) $a['peso']],
+        array_filter($avaliacoes, static fn (array $a) => $a['nota'] !== null)
+    ))) ?>;
+    var usaPeso = <?= !empty($disciplina['usa_peso']) ? 'true' : 'false' ?>;
+
+    function simular() {
+        var notaCampo = document.getElementById('sim_nota');
+        var pesoCampo = document.getElementById('sim_peso');
+        var resultado = document.getElementById('sim_resultado');
+        var nota = parseFloat(notaCampo.value);
+
+        if (isNaN(nota)) {
+            resultado.textContent = '—';
+            return;
+        }
+
+        var peso = usaPeso && pesoCampo && pesoCampo.value !== '' ? parseFloat(pesoCampo.value) : 1;
+        if (isNaN(peso) || peso <= 0) {
+            peso = 1;
+        }
+
+        var somaNotaPeso = 0;
+        var somaPeso = 0;
+
+        avaliacoesLancadas.forEach(function (a) {
+            var p = usaPeso ? a.peso : 1;
+            somaNotaPeso += a.nota * p;
+            somaPeso += p;
+        });
+
+        somaNotaPeso += nota * peso;
+        somaPeso += peso;
+
+        resultado.textContent = (somaNotaPeso / somaPeso).toFixed(2);
+    }
+
+    document.getElementById('sim_nota').addEventListener('input', simular);
+    var pesoCampo = document.getElementById('sim_peso');
+    if (pesoCampo) {
+        pesoCampo.addEventListener('input', simular);
+    }
+})();
+</script>
+
+<div class="card">
+    <h3>Lançar ou agendar avaliação</h3>
+    <p class="texto-suave">Já tem a nota? Preencha tudo. Se é uma prova futura, deixe a nota em branco — ela aparece em "Próximas avaliações" até você voltar aqui e editar.</p>
     <form method="post" action="/disciplinas/<?= (int) $disciplina['id'] ?>/avaliacoes">
         <?= \App\Core\Csrf::field() ?>
         <div class="form-grupo">
@@ -74,7 +139,8 @@
         </div>
         <div class="form-grupo">
             <label for="nota">Nota</label>
-            <input type="number" id="nota" name="nota" step="0.01" min="0" max="10" required>
+            <input type="number" id="nota" name="nota" step="0.01" min="0" max="10">
+            <small>Opcional — deixe em branco pra só agendar.</small>
         </div>
         <?php if (!empty($disciplina['usa_peso'])): ?>
             <div class="form-grupo">
@@ -86,6 +152,6 @@
             <label for="data_avaliacao">Data</label>
             <input type="date" id="data_avaliacao" name="data_avaliacao">
         </div>
-        <button class="btn" type="submit">Adicionar nota</button>
+        <button class="btn" type="submit">Salvar</button>
     </form>
 </div>

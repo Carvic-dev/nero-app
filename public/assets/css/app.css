@@ -105,6 +105,75 @@ p.texto-suave {
     letter-spacing: -0.02em;
 }
 
+/* ---------------------------------------------------------------------
+   Telas de login/registro — centralizadas, com marca grande e
+   blobs de gradiente decorativos no fundo
+--------------------------------------------------------------------- */
+.main--auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 32px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.main--auth::before,
+.main--auth::after {
+    content: '';
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.3;
+    z-index: 0;
+}
+
+.main--auth::before {
+    background: var(--cor-primaria);
+    top: -110px;
+    left: -90px;
+}
+
+.main--auth::after {
+    background: var(--cor-info);
+    bottom: -110px;
+    right: -90px;
+}
+
+.auth-caixa {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 380px;
+}
+
+.auth-marca {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.marca__selo--grande {
+    width: 52px;
+    height: 52px;
+    font-size: 1.5rem;
+    border-radius: 14px;
+    margin: 0 auto 14px;
+}
+
+.auth-titulo {
+    font-size: 1.55rem;
+    margin-bottom: 6px;
+}
+
+.auth-caixa .card {
+    margin-bottom: 16px;
+}
+
 .topbar {
     display: flex;
     align-items: center;
@@ -454,6 +523,36 @@ textarea {
     gap: 10px;
     margin-top: 8px;
     flex-wrap: wrap;
+}
+
+.progresso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.progresso__trilha {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--cor-bg);
+    border: 1px solid var(--cor-borda);
+    overflow: hidden;
+}
+
+.progresso__preenchido {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--gradiente-primaria);
+    transition: width 0.2s ease;
+}
+
+.progresso__rotulo {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+    white-space: nowrap;
 }
 
 .stat-grid {

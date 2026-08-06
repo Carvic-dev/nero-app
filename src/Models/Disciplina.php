@@ -25,7 +25,7 @@ final class Disciplina
     public static function allForCurso(int $cursoId): array
     {
         $stmt = Database::connection()->prepare(
-            'select d.* from disciplinas d
+            'select d.*, p.numero as periodo_numero from disciplinas d
              inner join periodos p on p.id = d.periodo_id
              where p.curso_id = :curso_id
              order by p.numero, d.nome'

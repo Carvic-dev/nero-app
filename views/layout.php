@@ -78,17 +78,19 @@ $links = [
     <?php endif; ?>
 
     <div class="app__content">
-        <header class="topbar">
-            <div class="marca">
-                <span class="marca__selo">N</span>
-                <span class="marca__texto">Nero</span>
-            </div>
-            <?php if ($logado): ?>
-                <a class="topbar__logout" href="/logout">Sair</a>
-            <?php endif; ?>
-        </header>
+        <?php if (!($paginaAuth ?? false)): ?>
+            <header class="topbar">
+                <div class="marca">
+                    <span class="marca__selo">N</span>
+                    <span class="marca__texto">Nero</span>
+                </div>
+                <?php if ($logado): ?>
+                    <a class="topbar__logout" href="/logout">Sair</a>
+                <?php endif; ?>
+            </header>
+        <?php endif; ?>
 
-        <main class="main">
+        <main class="main <?= ($paginaAuth ?? false) ? 'main--auth' : '' ?>">
             <?= $content ?>
         </main>
 

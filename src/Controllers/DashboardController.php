@@ -7,6 +7,7 @@ namespace App\Controllers;
 use App\Core\Auth;
 use App\Core\Flash;
 use App\Core\View;
+use App\Models\Avaliacao;
 use App\Models\Curso;
 use App\Models\Disciplina;
 use App\Models\Periodo;
@@ -63,6 +64,7 @@ final class DashboardController
         }
 
         $mediaGeral = count($medias) > 0 ? array_sum($medias) / count($medias) : null;
+        $progressoPercentual = (int) round(((int) $curso['periodo_atual'] / max((int) $curso['qtd_periodos'], 1)) * 100);
 
         View::render('dashboard/mostrar', [
             'titulo' => 'Início',
@@ -74,6 +76,8 @@ final class DashboardController
             'totalDisciplinas' => count($todasDisciplinas),
             'disciplinasComNota' => count($medias),
             'emRisco' => $emRisco,
+            'progressoPercentual' => $progressoPercentual,
+            'proximasAvaliacoes' => Avaliacao::proximasForCurso((int) $curso['id']),
         ]);
     }
 }

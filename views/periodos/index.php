@@ -6,6 +6,7 @@
         <?= (int) $curso['qtd_periodos'] ?> períodos ao todo · período atual: <?= (int) $curso['periodo_atual'] ?>º
     </p>
     <a class="btn--link" href="/curso">Editar curso</a>
+    <a class="btn--link" style="margin-left:14px;" href="/historico">Ver histórico completo</a>
 </div>
 
 <div class="grid-cards">
