@@ -88,6 +88,10 @@
                 </li>
             <?php endforeach; ?>
         </ul>
+        <p class="texto-suave">
+            <?= count($disciplinasAtuais) ?> disciplina<?= count($disciplinasAtuais) === 1 ? '' : 's' ?> cadastrada<?= count($disciplinasAtuais) === 1 ? '' : 's' ?><br>
+            Notas lançadas: <?= $notasLancadasPeriodoAtual ?>/<?= $avaliacoesPeriodoAtual ?> avaliações
+        </p>
     <?php endif; ?>
 
     <?php if ($periodoAtual !== null): ?>

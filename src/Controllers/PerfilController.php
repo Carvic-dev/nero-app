@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Flash;
+use App\Core\SupabaseStorage;
 use App\Core\View;
 use App\Models\Profile;
 
@@ -77,14 +78,26 @@ final class PerfilController
             return false;
         }
 
-        $diretorio = __DIR__ . '/../../public/uploads';
-        foreach (self::TIPOS_PERMITIDOS as $ext) {
-            @unlink($diretorio . "/perfil-{$userId}.{$ext}");
+        $conteudo = file_get_contents($arquivo['tmp_name']);
+
+        if ($conteudo === false) {
+            Flash::set('erro', 'Não foi possível enviar a foto.');
+            return false;
         }
 
-        $nomeArquivo = "perfil-{$userId}.{$extensao}";
-        move_uploaded_file($arquivo['tmp_name'], $diretorio . '/' . $nomeArquivo);
+        try {
+            $url = SupabaseStorage::upload("perfil-{$userId}.{$extensao}", $conteudo, $mime);
+        } catch (\RuntimeException) {
+            Flash::set('erro', 'Não foi possível enviar a foto. Tente novamente.');
+            return false;
+        }
 
-        return '/uploads/' . $nomeArquivo;
+        foreach (self::TIPOS_PERMITIDOS as $ext) {
+            if ($ext !== $extensao) {
+                SupabaseStorage::removeCaminho("perfil-{$userId}.{$ext}");
+            }
+        }
+
+        return $url;
     }
 }

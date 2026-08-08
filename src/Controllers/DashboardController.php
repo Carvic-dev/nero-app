@@ -47,6 +47,14 @@ final class DashboardController
             $disciplinasAtuais
         );
 
+        $notasLancadasPeriodoAtual = 0;
+        $avaliacoesPeriodoAtual = 0;
+
+        foreach ($disciplinasAtuais as $disciplina) {
+            $notasLancadasPeriodoAtual += $disciplina['status']['quantidade_avaliacoes'];
+            $avaliacoesPeriodoAtual += $disciplina['status']['total_avaliacoes'];
+        }
+
         $todasDisciplinas = Disciplina::allForCurso((int) $curso['id']);
         $medias = [];
         $emRisco = 0;
@@ -77,6 +85,8 @@ final class DashboardController
             'profile' => $profile,
             'periodoAtual' => $periodoAtual,
             'disciplinasAtuais' => $disciplinasAtuais,
+            'notasLancadasPeriodoAtual' => $notasLancadasPeriodoAtual,
+            'avaliacoesPeriodoAtual' => $avaliacoesPeriodoAtual,
             'mediaGeral' => $mediaGeral,
             'totalDisciplinas' => count($todasDisciplinas),
             'disciplinasComNota' => count($medias),

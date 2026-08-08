@@ -54,6 +54,7 @@ final class Boletim
             'nota_minima' => $notaMinima,
             'necessaria_restante' => $necessariaRestante,
             'quantidade_avaliacoes' => $quantidadeLancadas,
+            'total_avaliacoes' => count($avaliacoes),
             ...self::classificar($media, $notaMinima, $necessariaRestante, $completa, $quantidadeLancadas > 0),
         ];
     }

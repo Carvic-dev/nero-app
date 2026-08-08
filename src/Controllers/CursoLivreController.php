@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Flash;
+use App\Core\SupabaseStorage;
 use App\Core\View;
 use App\Models\Curso;
 use App\Models\CursoLivre;
@@ -171,14 +172,26 @@ final class CursoLivreController
             return false;
         }
 
-        $diretorio = __DIR__ . '/../../public/uploads';
-        $nomeArquivo = 'certificado-' . bin2hex(random_bytes(8)) . '.pdf';
-        move_uploaded_file($arquivo['tmp_name'], $diretorio . '/' . $nomeArquivo);
+        $conteudo = file_get_contents($arquivo['tmp_name']);
 
-        if ($caminhoAnterior !== null) {
-            @unlink(__DIR__ . '/../../public' . $caminhoAnterior);
+        if ($conteudo === false) {
+            Flash::set('erro', 'Não foi possível enviar o certificado.');
+            return false;
         }
 
-        return '/uploads/' . $nomeArquivo;
+        $nomeArquivo = 'certificado-' . bin2hex(random_bytes(8)) . '.pdf';
+
+        try {
+            $url = SupabaseStorage::upload($nomeArquivo, $conteudo, 'application/pdf');
+        } catch (\RuntimeException) {
+            Flash::set('erro', 'Não foi possível enviar o certificado. Tente novamente.');
+            return false;
+        }
+
+        if ($caminhoAnterior !== null) {
+            SupabaseStorage::remove($caminhoAnterior);
+        }
+
+        return $url;
     }
 }
