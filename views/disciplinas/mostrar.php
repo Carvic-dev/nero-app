@@ -95,6 +95,9 @@ $concluida = in_array($status['situacao'], ['aprovado', 'reprovado'], true);
             <input type="number" id="nota" name="nota" step="0.01" min="0" max="10">
             <small>Opcional — deixe em branco pra só agendar.</small>
         </div>
+
+        <?php require __DIR__ . '/../partials/calculadora_nota.php'; ?>
+
         <?php if (!empty($disciplina['usa_peso'])): ?>
             <div class="form-grupo">
                 <label for="peso">Peso</label>
@@ -103,7 +106,7 @@ $concluida = in_array($status['situacao'], ['aprovado', 'reprovado'], true);
         <?php endif; ?>
         <div class="form-grupo">
             <label for="data_avaliacao">Data</label>
-            <input type="date" id="data_avaliacao" name="data_avaliacao">
+            <input type="date" id="data_avaliacao" name="data_avaliacao" value="<?= date('Y-m-d') ?>">
         </div>
         <button class="btn" type="submit">Salvar</button>
     </form>

@@ -27,8 +27,8 @@ final class AvaliacaoController
         $peso = trim((string) ($_POST['peso'] ?? ''));
         $data = trim((string) ($_POST['data_avaliacao'] ?? ''));
 
-        if ($nome === '' || ($nota !== '' && !is_numeric($nota))) {
-            Flash::set('erro', 'Informe o nome da avaliação e, se já tiver, uma nota válida.');
+        if ($nome === '' || ($nota !== '' && !self::notaValida($nota))) {
+            Flash::set('erro', 'Informe o nome da avaliação e, se já tiver, uma nota válida (entre 0 e 10).');
             header('Location: /disciplinas/' . $disciplinaId);
             return;
         }
@@ -86,8 +86,8 @@ final class AvaliacaoController
         $peso = trim((string) ($_POST['peso'] ?? ''));
         $data = trim((string) ($_POST['data_avaliacao'] ?? ''));
 
-        if ($nome === '' || ($nota !== '' && !is_numeric($nota))) {
-            Flash::set('erro', 'Informe o nome da avaliação e, se já tiver, uma nota válida.');
+        if ($nome === '' || ($nota !== '' && !self::notaValida($nota))) {
+            Flash::set('erro', 'Informe o nome da avaliação e, se já tiver, uma nota válida (entre 0 e 10).');
             header('Location: /avaliacoes/' . $id . '/editar');
             return;
         }
@@ -124,5 +124,10 @@ final class AvaliacaoController
 
         Avaliacao::delete((int) $id);
         header('Location: /disciplinas/' . $avaliacao['disciplina_id']);
+    }
+
+    private static function notaValida(string $nota): bool
+    {
+        return is_numeric($nota) && (float) $nota >= 0 && (float) $nota <= 10;
     }
 }

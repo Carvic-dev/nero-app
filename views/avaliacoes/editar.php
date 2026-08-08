@@ -16,6 +16,9 @@
                    value="<?= htmlspecialchars($avaliacao['nota'] !== null ? (string) $avaliacao['nota'] : '') ?>">
             <small>Deixe em branco se a avaliação ainda não foi realizada/corrigida.</small>
         </div>
+
+        <?php require __DIR__ . '/../partials/calculadora_nota.php'; ?>
+
         <?php if (!empty($disciplina['usa_peso'])): ?>
             <div class="form-grupo">
                 <label for="peso">Peso</label>
