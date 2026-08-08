@@ -8,10 +8,23 @@
 </p>
 
 <dialog id="modal-ajuda-criterios">
-    <h3>Como funciona a nota por critérios</h3>
-    <p>Cada critério tem um <strong>valor</strong> (quantos pontos ele representa do total) e uma <strong>nota</strong> de 0 a 10, como se fosse avaliado sozinho. Os pontos ganhos são:</p>
-    <p style="text-align:center; font-weight:700;">(nota ÷ 10) × valor</p>
-    <p class="texto-suave">Exemplo: em Psicologia, um critério vale 5 e você tirou 10 (nota máxima) — os pontos ganhos são (10 ÷ 10) × 5 = <strong>5</strong>.</p>
+    <h3 style="margin-bottom:14px;">Como funciona a nota por critérios</h3>
+
+    <p style="margin-bottom:16px; line-height:1.5;">
+        Cada critério tem um <strong>valor</strong> (quantos pontos ele representa do total) e uma <strong>nota</strong> de 0 a 10, como se fosse avaliado sozinho.
+    </p>
+
+    <div style="background:var(--cor-primaria-pastel); color:var(--cor-primaria-escura); border-radius:var(--raio-peq); padding:14px 16px; text-align:center; font-weight:700; font-size:1.05rem; margin-bottom:16px;">
+        Pontos ganhos = (nota ÷ 10) × valor
+    </div>
+
+    <div style="background:var(--cor-sucesso-pastel); border-radius:var(--raio-peq); padding:14px 16px; margin-bottom:20px;">
+        <p style="margin:0 0 6px; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; color:var(--cor-sucesso);">Exemplo</p>
+        <p style="margin:0; line-height:1.5;">
+            Em Psicologia, um critério vale <strong>5</strong> e você tirou <strong>10</strong> (nota máxima) — os pontos ganhos são (10 ÷ 10) × 5 = <strong style="color:var(--cor-sucesso);">5</strong>.
+        </p>
+    </div>
+
     <button class="btn" type="button" onclick="document.getElementById('modal-ajuda-criterios').close()">Entendi</button>
 </dialog>
 
