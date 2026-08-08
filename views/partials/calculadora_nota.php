@@ -38,6 +38,7 @@
     </div>
 
     <p class="texto-suave">Nota calculada: <strong id="nota-calculada">0.00</strong></p>
+    <p class="texto-suave" id="mini-historico" style="display:none;"></p>
 </div>
 
 <script>
@@ -59,7 +60,7 @@
         linha.className = 'criterio-linha';
         linha.style.cssText = 'display:flex; gap:8px; align-items:center; margin-bottom:10px;';
         linha.innerHTML =
-            '<input type="text" placeholder="Critério" style="flex:2; min-width:0;">' +
+            '<input type="text" placeholder="Critério" style="flex:2; min-width:0;" oninput="recalcularNota()">' +
             '<input type="number" placeholder="Vale" step="0.01" min="0" style="flex:1; min-width:0;" oninput="recalcularNota()">' +
             '<input type="number" placeholder="Nota (0-10)" step="0.01" min="0" max="10" style="flex:1; min-width:0;" oninput="recalcularNota()">' +
             '<span class="texto-suave" style="flex:0 0 auto; min-width:56px; text-align:right;">= 0.00</span>' +
@@ -70,20 +71,35 @@
 
     function recalcularNota() {
         let soma = 0;
+        const resumo = [];
 
         document.querySelectorAll('#criterios-linhas .criterio-linha').forEach((linha) => {
+            const nomeCriterio = linha.children[0].value.trim();
             const vale = parseFloat(linha.children[1].value) || 0;
             const nota = parseFloat(linha.children[2].value) || 0;
             const pontosGanhos = (nota / 10) * vale;
 
             linha.children[3].textContent = '= ' + pontosGanhos.toFixed(2);
             soma += pontosGanhos;
+
+            if (nomeCriterio !== '') {
+                resumo.push(nomeCriterio + ' ' + pontosGanhos.toFixed(2));
+            }
         });
 
         const extras = parseFloat(document.getElementById('pontos_extras').value) || 0;
+
+        if (extras > 0) {
+            resumo.push('Ponto extra ' + extras.toFixed(2));
+        }
+
         const total = Math.min(soma + extras, 10);
 
         document.getElementById('nota-calculada').textContent = total.toFixed(2);
         document.getElementById('nota').value = total.toFixed(2);
+
+        const miniHistorico = document.getElementById('mini-historico');
+        miniHistorico.textContent = resumo.join(' · ');
+        miniHistorico.style.display = resumo.length > 0 ? 'block' : 'none';
     }
 </script>
