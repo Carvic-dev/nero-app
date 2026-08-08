@@ -16,6 +16,11 @@ use App\Services\Boletim;
 
 final class DashboardController
 {
+    private const MESES = [
+        'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+        'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+    ];
+
     public function index(): void
     {
         $userId = (int) Auth::id();
@@ -79,6 +84,15 @@ final class DashboardController
         $mediaGeral = count($medias) > 0 ? array_sum($medias) / count($medias) : null;
         $progressoPercentual = (int) round(((int) $curso['periodo_atual'] / max((int) $curso['qtd_periodos'], 1)) * 100);
 
+        $compromissosPorDia = [];
+        foreach (Avaliacao::doMesForCurso((int) $curso['id'], date('Y-m')) as $avaliacao) {
+            $dia = (int) date('j', strtotime($avaliacao['data_avaliacao']));
+            $compromissosPorDia[$dia][] = [
+                'nome' => $avaliacao['nome'],
+                'disciplina' => $avaliacao['disciplina_nome'],
+            ];
+        }
+
         View::render('dashboard/mostrar', [
             'titulo' => 'Início',
             'curso' => $curso,
@@ -94,6 +108,11 @@ final class DashboardController
             'pendentes' => $pendentes,
             'progressoPercentual' => $progressoPercentual,
             'proximasAvaliacoes' => Avaliacao::proximasForCurso((int) $curso['id']),
+            'compromissosPorDia' => $compromissosPorDia,
+            'mesAtualNome' => self::MESES[(int) date('n') - 1] . ' de ' . date('Y'),
+            'diasNoMesAtual' => (int) date('t'),
+            'primeiroDiaSemanaMesAtual' => (int) date('w', strtotime(date('Y-m') . '-01')),
+            'diaAtual' => (int) date('j'),
         ]);
     }
 }

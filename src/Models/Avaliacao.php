@@ -102,6 +102,27 @@ final class Avaliacao
         return $stmt->fetchAll();
     }
 
+    /**
+     * Avaliações com data marcada dentro de um mês, do curso inteiro —
+     * usado no mini-calendário do dashboard.
+     */
+    public static function doMesForCurso(int $cursoId, string $anoMes): array
+    {
+        $stmt = Database::connection()->prepare(
+            'select a.*, d.nome as disciplina_nome
+             from avaliacoes a
+             inner join disciplinas d on d.id = a.disciplina_id
+             inner join periodos p on p.id = d.periodo_id
+             where p.curso_id = :curso_id
+               and a.data_avaliacao is not null
+               and to_char(a.data_avaliacao, \'YYYY-MM\') = :ano_mes
+             order by a.data_avaliacao'
+        );
+        $stmt->execute(['curso_id' => $cursoId, 'ano_mes' => $anoMes]);
+
+        return $stmt->fetchAll();
+    }
+
     public static function delete(int $id): void
     {
         $stmt = Database::connection()->prepare('delete from avaliacoes where id = :id');

@@ -30,6 +30,12 @@
             <label for="data_avaliacao">Data</label>
             <input type="date" id="data_avaliacao" name="data_avaliacao"
                    value="<?= htmlspecialchars($avaliacao['data_avaliacao'] ?? '') ?>">
+            <?php if (!empty($avaliacao['data_avaliacao'])): ?>
+                <small>
+                    <a href="<?= htmlspecialchars(\App\Core\CalendarLink::google($avaliacao['nome'], $disciplina['nome'], $avaliacao['data_avaliacao'])) ?>" target="_blank" rel="noopener">Adicionar ao Google Calendar</a>
+                    · <a href="/avaliacoes/<?= (int) $avaliacao['id'] ?>/ics">Baixar .ics</a>
+                </small>
+            <?php endif; ?>
         </div>
         <button class="btn" type="submit">Salvar alterações</button>
     </form>

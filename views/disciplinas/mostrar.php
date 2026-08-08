@@ -45,6 +45,11 @@
                         <?php if ($avaliacao['nota'] === null): ?>
                             <span class="badge badge--aviso">Agendada</span>
                         <?php endif; ?>
+                        <?php if (!empty($avaliacao['data_avaliacao'])): ?>
+                            <a class="btn--link" target="_blank" rel="noopener"
+                               href="<?= htmlspecialchars(\App\Core\CalendarLink::google($avaliacao['nome'], $disciplina['nome'], $avaliacao['data_avaliacao'])) ?>">Google Calendar</a>
+                            <a class="btn--link" href="/avaliacoes/<?= (int) $avaliacao['id'] ?>/ics">.ics</a>
+                        <?php endif; ?>
                         <a class="btn--link" href="/avaliacoes/<?= (int) $avaliacao['id'] ?>/editar">Editar</a>
                     </div>
                 </li>

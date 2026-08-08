@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\Auth;
+use App\Core\CalendarLink;
 use App\Core\Flash;
 use App\Core\View;
 use App\Models\Avaliacao;
@@ -124,6 +125,30 @@ final class AvaliacaoController
 
         Avaliacao::delete((int) $id);
         header('Location: /disciplinas/' . $avaliacao['disciplina_id']);
+    }
+
+    public function ics(string $id): void
+    {
+        $avaliacao = Avaliacao::findForUser((int) $id, (int) Auth::id());
+
+        if ($avaliacao === null || empty($avaliacao['data_avaliacao'])) {
+            http_response_code(404);
+            echo 'Avaliação não encontrada ou sem data.';
+            return;
+        }
+
+        $disciplina = Disciplina::findForUser((int) $avaliacao['disciplina_id'], (int) Auth::id());
+
+        $conteudo = CalendarLink::ics(
+            $avaliacao['nome'],
+            $disciplina['nome'] ?? '',
+            $avaliacao['data_avaliacao'],
+            (int) $avaliacao['id']
+        );
+
+        header('Content-Type: text/calendar; charset=utf-8');
+        header('Content-Disposition: attachment; filename="avaliacao-' . (int) $avaliacao['id'] . '.ics"');
+        echo $conteudo;
     }
 
     private static function notaValida(string $nota): bool

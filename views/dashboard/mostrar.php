@@ -47,6 +47,48 @@
     </div>
 </div>
 
+<div class="card">
+    <h3><svg class="nav-icone" style="vertical-align:-4px; margin-right:6px; color:var(--cor-primaria);"><use href="#icon-calendar"/></svg><?= htmlspecialchars($mesAtualNome) ?></h3>
+
+    <div class="mini-calendario__semana">
+        <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+    </div>
+    <div class="mini-calendario__grade">
+        <?php for ($i = 0; $i < $primeiroDiaSemanaMesAtual; $i++): ?>
+            <div class="mini-calendario__dia mini-calendario__dia--vazio"></div>
+        <?php endfor; ?>
+        <?php for ($dia = 1; $dia <= $diasNoMesAtual; $dia++): ?>
+            <?php $temCompromisso = !empty($compromissosPorDia[$dia]); ?>
+            <button type="button"
+                    class="mini-calendario__dia<?= $temCompromisso ? ' mini-calendario__dia--marcado' : '' ?><?= $dia === $diaAtual ? ' mini-calendario__dia--hoje' : '' ?>"
+                    <?= $temCompromisso ? 'onclick="mostrarCompromissosDoDia(' . $dia . ')"' : 'disabled' ?>><?= $dia ?></button>
+        <?php endfor; ?>
+    </div>
+
+    <div id="compromissos-do-dia" class="texto-suave" style="margin-top:12px; display:none;"></div>
+</div>
+
+<script>
+    const compromissosPorDia = <?= json_encode($compromissosPorDia, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+
+    function mostrarCompromissosDoDia(dia) {
+        const painel = document.getElementById('compromissos-do-dia');
+        const compromissos = compromissosPorDia[dia] || [];
+        painel.textContent = '';
+
+        compromissos.forEach((compromisso) => {
+            const linha = document.createElement('div');
+            const nome = document.createElement('strong');
+            nome.textContent = compromisso.nome;
+            linha.appendChild(nome);
+            linha.appendChild(document.createTextNode(' · ' + compromisso.disciplina));
+            painel.appendChild(linha);
+        });
+
+        painel.style.display = 'block';
+    }
+</script>
+
 <?php if (!empty($proximasAvaliacoes)): ?>
 <div class="card">
     <h3><svg class="nav-icone" style="vertical-align:-4px; margin-right:6px; color:var(--cor-primaria);"><use href="#icon-calendar"/></svg>Próximas avaliações</h3>
