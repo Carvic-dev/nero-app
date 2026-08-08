@@ -76,6 +76,8 @@ $router->post('/disciplinas/{id}/editar', $protegido([$disciplina, 'atualizar'])
 $router->post('/disciplinas/{id}/excluir', $protegido([$disciplina, 'excluir']));
 
 $router->post('/disciplinas/{disciplinaId}/avaliacoes', $protegido([$avaliacao, 'criar']));
+$router->get('/avaliacoes/nova', $protegido([$avaliacao, 'novaRapida']));
+$router->post('/avaliacoes/nova', $protegido([$avaliacao, 'criarRapida']));
 $router->get('/avaliacoes/{id}/editar', $protegido([$avaliacao, 'editar']));
 $router->post('/avaliacoes/{id}/editar', $protegido([$avaliacao, 'atualizar']));
 $router->post('/avaliacoes/{id}/excluir', $protegido([$avaliacao, 'excluir']));

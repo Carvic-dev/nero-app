@@ -3,7 +3,7 @@
     <label for="usa_criterios" style="margin:0;">Usar nota ponderada por critérios</label>
 </div>
 <p class="texto-suave">
-    Some quanto cada critério (questão, item do trabalho etc.) vale e quanto você tirou. Pontos extras completam até 10, mas não passam disso.
+    Pra cada critério, informe quanto ele vale e a nota (0-10) que você tirou nele — os pontos ganhos são (nota / 10) × valor. Pontos extras completam até 10, mas não passam disso.
 </p>
 
 <div id="criterios-container" style="display:none;">
@@ -39,7 +39,8 @@
         linha.innerHTML =
             '<input type="text" placeholder="Critério" style="flex:2; min-width:0;">' +
             '<input type="number" placeholder="Vale" step="0.01" min="0" style="flex:1; min-width:0;" oninput="recalcularNota()">' +
-            '<input type="number" placeholder="Tirei" step="0.01" min="0" style="flex:1; min-width:0;" oninput="recalcularNota()">' +
+            '<input type="number" placeholder="Nota (0-10)" step="0.01" min="0" max="10" style="flex:1; min-width:0;" oninput="recalcularNota()">' +
+            '<span class="texto-suave" style="flex:0 0 auto; min-width:56px; text-align:right;">= 0.00</span>' +
             '<button type="button" class="btn--link" onclick="this.parentElement.remove(); recalcularNota();">remover</button>';
 
         document.getElementById('criterios-linhas').appendChild(linha);
@@ -49,8 +50,12 @@
         let soma = 0;
 
         document.querySelectorAll('#criterios-linhas .criterio-linha').forEach((linha) => {
-            const tirei = parseFloat(linha.children[2].value) || 0;
-            soma += tirei;
+            const vale = parseFloat(linha.children[1].value) || 0;
+            const nota = parseFloat(linha.children[2].value) || 0;
+            const pontosGanhos = (nota / 10) * vale;
+
+            linha.children[3].textContent = '= ' + pontosGanhos.toFixed(2);
+            soma += pontosGanhos;
         });
 
         const extras = parseFloat(document.getElementById('pontos_extras').value) || 0;

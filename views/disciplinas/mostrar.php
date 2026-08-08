@@ -93,10 +93,8 @@ $concluida = in_array($status['situacao'], ['aprovado', 'reprovado'], true);
     <p class="texto-suave">Já tem a nota? Preencha tudo. Se é uma prova futura, deixe a nota em branco — ela aparece em "Próximas avaliações" até você voltar aqui e editar.</p>
     <form method="post" action="/disciplinas/<?= (int) $disciplina['id'] ?>/avaliacoes">
         <?= \App\Core\Csrf::field() ?>
-        <div class="form-grupo">
-            <label for="nome">Avaliação</label>
-            <input type="text" id="nome" name="nome" placeholder="Ex: Prova 1" required autofocus>
-        </div>
+        <?php require __DIR__ . '/../partials/tipo_avaliacao.php'; ?>
+
         <div class="form-grupo">
             <label for="nota">Nota</label>
             <input type="number" id="nota" name="nota" step="0.01" min="0" max="10">

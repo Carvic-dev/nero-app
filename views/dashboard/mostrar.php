@@ -24,6 +24,8 @@
     </div>
 </div>
 
+<a class="btn" href="/avaliacoes/nova" style="margin-bottom:16px;">+ Lançar prova</a>
+
 <div class="stat-grid">
     <div class="stat-tile stat-tile--media">
         <div class="stat-tile__topo"><svg><use href="#icon-trending-up"/></svg></div>

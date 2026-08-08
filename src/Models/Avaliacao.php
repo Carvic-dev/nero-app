@@ -102,6 +102,22 @@ final class Avaliacao
         return $stmt->fetchAll();
     }
 
+    /**
+     * Quantas avaliações desse tipo (ex.: "Prova") já existem na disciplina,
+     * pra numerar a próxima automaticamente (ex.: "Prova 2").
+     */
+    public static function contarPorTipo(int $disciplinaId, string $tipo): int
+    {
+        $stmt = Database::connection()->prepare(
+            "select count(*) from avaliacoes
+             where disciplina_id = :disciplina_id
+               and nome ~* ('^' || :tipo || '\\s*[0-9]*$')"
+        );
+        $stmt->execute(['disciplina_id' => $disciplinaId, 'tipo' => $tipo]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
     public static function delete(int $id): void
     {
         $stmt = Database::connection()->prepare('delete from avaliacoes where id = :id');
