@@ -87,8 +87,9 @@ final class PerfilController
 
         try {
             $url = SupabaseStorage::upload("perfil-{$userId}.{$extensao}", $conteudo, $mime);
-        } catch (\RuntimeException) {
-            Flash::set('erro', 'Não foi possível enviar a foto. Tente novamente.');
+        } catch (\RuntimeException $e) {
+            error_log('SupabaseStorage upload falhou: ' . $e->getMessage());
+            Flash::set('erro', 'Não foi possível enviar a foto. Tente novamente. [debug: ' . $e->getMessage() . ']');
             return false;
         }
 
