@@ -46,9 +46,11 @@
                             <span class="badge badge--aviso">Agendada</span>
                         <?php endif; ?>
                         <?php if (!empty($avaliacao['data_avaliacao'])): ?>
-                            <a class="btn--link" target="_blank" rel="noopener"
-                               href="<?= htmlspecialchars(\App\Core\CalendarLink::google($avaliacao['nome'], $disciplina['nome'], $avaliacao['data_avaliacao'])) ?>">Google Calendar</a>
-                            <a class="btn--link" href="/avaliacoes/<?= (int) $avaliacao['id'] ?>/ics">.ics</a>
+                            <a href="<?= htmlspecialchars(\App\Core\CalendarLink::google($avaliacao['nome'], $disciplina['nome'], $avaliacao['data_avaliacao'])) ?>"
+                               target="_blank" rel="noopener" title="Adicionar ao Google Calendar" aria-label="Adicionar ao Google Calendar"
+                               style="color:var(--cor-primaria); display:inline-flex;">
+                                <svg class="nav-icone" style="width:19px;height:19px;"><use href="#icon-calendar"/></svg>
+                            </a>
                         <?php endif; ?>
                         <a class="btn--link" href="/avaliacoes/<?= (int) $avaliacao['id'] ?>/editar">Editar</a>
                     </div>

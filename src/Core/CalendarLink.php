@@ -20,31 +20,4 @@ final class CalendarLink
 
         return 'https://calendar.google.com/calendar/render?' . $parametros;
     }
-
-    public static function ics(string $titulo, string $descricao, string $dataYmd, int $id): string
-    {
-        $dataCompacta = str_replace('-', '', $dataYmd);
-        $agora = gmdate('Ymd\THis\Z');
-
-        $linhas = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Nero//Boletim//PT',
-            'BEGIN:VEVENT',
-            "UID:avaliacao-{$id}@nero-app",
-            "DTSTAMP:{$agora}",
-            "DTSTART;VALUE=DATE:{$dataCompacta}",
-            'SUMMARY:' . self::escapar($titulo),
-            'DESCRIPTION:' . self::escapar($descricao),
-            'END:VEVENT',
-            'END:VCALENDAR',
-        ];
-
-        return implode("\r\n", $linhas);
-    }
-
-    private static function escapar(string $texto): string
-    {
-        return str_replace([',', ';'], ['\,', '\;'], $texto);
-    }
 }

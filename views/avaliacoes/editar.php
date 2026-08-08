@@ -32,8 +32,11 @@
                    value="<?= htmlspecialchars($avaliacao['data_avaliacao'] ?? '') ?>">
             <?php if (!empty($avaliacao['data_avaliacao'])): ?>
                 <small>
-                    <a href="<?= htmlspecialchars(\App\Core\CalendarLink::google($avaliacao['nome'], $disciplina['nome'], $avaliacao['data_avaliacao'])) ?>" target="_blank" rel="noopener">Adicionar ao Google Calendar</a>
-                    · <a href="/avaliacoes/<?= (int) $avaliacao['id'] ?>/ics">Baixar .ics</a>
+                    <a href="<?= htmlspecialchars(\App\Core\CalendarLink::google($avaliacao['nome'], $disciplina['nome'], $avaliacao['data_avaliacao'])) ?>"
+                       target="_blank" rel="noopener" title="Adicionar ao Google Calendar" aria-label="Adicionar ao Google Calendar"
+                       style="display:inline-flex; align-items:center; gap:5px;">
+                        <svg class="nav-icone" style="width:15px;height:15px;"><use href="#icon-calendar"/></svg> Adicionar ao Google Calendar
+                    </a>
                 </small>
             <?php endif; ?>
         </div>
