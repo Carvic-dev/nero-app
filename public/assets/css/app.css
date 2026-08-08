@@ -550,53 +550,16 @@ textarea {
     margin-bottom: 16px;
 }
 
-.mini-calendario__semana,
-.mini-calendario__grade {
+.dashboard-colunas {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    text-align: center;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 16px;
 }
 
-.mini-calendario__semana {
-    margin-bottom: 6px;
-    font-size: 0.75rem;
-    color: var(--cor-texto-suave);
-    font-weight: 600;
-}
-
-.mini-calendario__dia {
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: var(--raio-peq);
-    background: transparent;
-    color: var(--cor-texto);
-    font-size: 0.85rem;
-    font-family: inherit;
-    cursor: default;
-}
-
-.mini-calendario__dia--vazio {
-    visibility: hidden;
-}
-
-.mini-calendario__dia--marcado {
-    background: var(--cor-primaria-pastel);
-    color: var(--cor-primaria-escura);
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.mini-calendario__dia--marcado:hover {
-    background: var(--cor-primaria);
-    color: #fff;
-}
-
-.mini-calendario__dia--hoje {
-    box-shadow: 0 0 0 2px var(--cor-primaria) inset;
+.dashboard-colunas .card {
+    margin-bottom: 0;
 }
 
 .stat-tile {
@@ -833,6 +796,10 @@ textarea {
 
     .grid-cards {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-colunas {
+        grid-template-columns: 1fr 1fr;
     }
 
     .card {
