@@ -4,7 +4,16 @@
 </div>
 <p class="texto-suave">
     Pra cada critério, informe quanto ele vale e a nota (0-10) que você tirou nele — os pontos ganhos são (nota / 10) × valor. Pontos extras completam até 10, mas não passam disso.
+    <button type="button" class="btn--link" onclick="document.getElementById('modal-ajuda-criterios').showModal()">Ficou com dúvidas? Saiba mais aqui</button>
 </p>
+
+<dialog id="modal-ajuda-criterios">
+    <h3>Como funciona a nota por critérios</h3>
+    <p>Cada critério tem um <strong>valor</strong> (quantos pontos ele representa do total) e uma <strong>nota</strong> de 0 a 10, como se fosse avaliado sozinho. Os pontos ganhos são:</p>
+    <p style="text-align:center; font-weight:700;">(nota ÷ 10) × valor</p>
+    <p class="texto-suave">Exemplo: em Psicologia, um critério vale 5 e você tirou 10 (nota máxima) — os pontos ganhos são (10 ÷ 10) × 5 = <strong>5</strong>.</p>
+    <button class="btn" type="button" onclick="document.getElementById('modal-ajuda-criterios').close()">Entendi</button>
+</dialog>
 
 <div id="criterios-container" style="display:none;">
     <div id="criterios-linhas"></div>

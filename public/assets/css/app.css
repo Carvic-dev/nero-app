@@ -249,6 +249,21 @@ p.texto-suave {
     box-shadow: var(--sombra-card);
 }
 
+dialog {
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: var(--espaco);
+    box-shadow: var(--sombra-card-hover);
+    max-width: 420px;
+    width: calc(100% - 40px);
+}
+
+dialog::backdrop {
+    background: rgba(23, 21, 31, 0.45);
+}
+
 .form-grupo {
     margin-bottom: 16px;
 }
