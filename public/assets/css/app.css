@@ -565,6 +565,33 @@ textarea {
     margin-bottom: 16px;
 }
 
+.stat-grid--compacto {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.stat-grid--compacto .stat-tile {
+    padding: 10px 12px;
+}
+
+.stat-grid--compacto .stat-tile__topo {
+    margin-bottom: 6px;
+}
+
+.stat-grid--compacto .stat-tile__topo svg {
+    width: 15px;
+    height: 15px;
+}
+
+.stat-grid--compacto .stat-tile__valor {
+    font-size: 1.15rem;
+}
+
+.stat-grid--compacto .stat-tile__rotulo {
+    font-size: 0.66rem;
+}
+
 .dashboard-colunas {
     display: grid;
     grid-template-columns: 1fr;
@@ -795,6 +822,12 @@ textarea {
         grid-template-columns: repeat(4, 1fr);
         gap: 18px;
         margin-bottom: 22px;
+    }
+
+    .stat-grid--compacto {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin: 16px 0;
     }
 
     .stat-tile {

@@ -6,13 +6,30 @@
         <span class="badge badge--<?= $status['classe'] ?>"><?= $status['rotulo'] ?></span>
     </div>
 
-    <p class="texto-suave">
-        Média atual: <strong><?= $status['media'] !== null ? number_format($status['media'], 2) : '—' ?></strong>
-        · Nota mínima: <?= number_format($status['nota_minima'], 2) ?>
+    <div class="stat-grid stat-grid--compacto">
+        <div class="stat-tile stat-tile--media">
+            <div class="stat-tile__topo"><svg><use href="#icon-trending-up"/></svg></div>
+            <span class="stat-tile__valor"><?= $status['media'] !== null ? number_format($status['media'], 2) : '—' ?></span>
+            <span class="stat-tile__rotulo">Média atual</span>
+        </div>
+        <div class="stat-tile">
+            <div class="stat-tile__topo"><svg><use href="#icon-check-circle"/></svg></div>
+            <span class="stat-tile__valor"><?= number_format($status['nota_minima'], 2) ?></span>
+            <span class="stat-tile__rotulo">Nota mínima</span>
+        </div>
         <?php if (!empty($disciplina['carga_horaria'])): ?>
-            · <?= (int) $disciplina['carga_horaria'] ?>h
+            <div class="stat-tile stat-tile--disciplinas">
+                <div class="stat-tile__topo"><svg><use href="#icon-book"/></svg></div>
+                <span class="stat-tile__valor"><?= (int) $disciplina['carga_horaria'] ?>h</span>
+                <span class="stat-tile__rotulo">Carga horária</span>
+            </div>
         <?php endif; ?>
-    </p>
+        <div class="stat-tile stat-tile--pendente">
+            <div class="stat-tile__topo"><svg><use href="#icon-calendar"/></svg></div>
+            <span class="stat-tile__valor"><?= $status['quantidade_avaliacoes'] ?>/<?= $status['total_avaliacoes'] ?></span>
+            <span class="stat-tile__rotulo">Notas lançadas</span>
+        </div>
+    </div>
 
     <a class="btn--link" href="/disciplinas/<?= (int) $disciplina['id'] ?>/editar">Editar disciplina</a>
 </div>
