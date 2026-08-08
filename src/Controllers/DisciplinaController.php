@@ -55,7 +55,8 @@ final class DisciplinaController
             isset($_POST['usa_peso']),
             $this->floatOuPadrao('nota_minima', (float) $periodo['nota_minima_padrao']),
             $this->intOpcional('qtd_avaliacoes_previstas'),
-            $this->floatOpcional('peso_previsto_total')
+            $this->floatOpcional('peso_previsto_total'),
+            $this->floatOpcional('nota_final_piso')
         );
 
         header('Location: /disciplinas/' . $id);
@@ -123,7 +124,8 @@ final class DisciplinaController
             isset($_POST['usa_peso']),
             $this->floatOuPadrao('nota_minima', 6.0),
             $this->intOpcional('qtd_avaliacoes_previstas'),
-            $this->floatOpcional('peso_previsto_total')
+            $this->floatOpcional('peso_previsto_total'),
+            $this->floatOpcional('nota_final_piso')
         );
 
         header('Location: /disciplinas/' . $id);

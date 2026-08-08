@@ -31,6 +31,13 @@
         </div>
     </div>
 
+    <?php if ($status['usou_nota_final']): ?>
+        <p class="texto-suave">
+            Média antes da prova final: <?= number_format($status['media_sem_final'], 2) ?> ·
+            Resultado final: <strong><?= number_format($status['media'], 2) ?></strong>
+        </p>
+    <?php endif; ?>
+
     <a class="btn--link" href="/disciplinas/<?= (int) $disciplina['id'] ?>/editar">Editar disciplina</a>
 </div>
 
@@ -89,6 +96,14 @@ $concluida = in_array($status['situacao'], ['aprovado', 'reprovado'], true);
             <svg><use href="#icon-inbox"/></svg>
             <p>Cadastre suas notas pra ter acesso à simulação.</p>
         </div>
+    <?php elseif ($status['situacao'] === 'recuperacao'): ?>
+        <p>
+            Sua média (<?= number_format($status['media_sem_final'], 2) ?>) ficou abaixo da nota mínima, mas você tem direito a prova final.
+            Precisa de <strong><?= number_format($status['nota_final_necessaria'], 2) ?></strong> na prova final pra passar.
+        </p>
+        <?php if ($status['nota_final_necessaria'] > 10): ?>
+            <p class="texto-suave">Essa nota está acima do máximo possível (10) — dificilmente dá pra alcançar só com a prova final.</p>
+        <?php endif; ?>
     <?php elseif ($concluida): ?>
         <p class="texto-suave">Todas as avaliações previstas já foram lançadas — confira a situação final no topo da página.</p>
     <?php elseif ($status['necessaria_restante'] !== null): ?>

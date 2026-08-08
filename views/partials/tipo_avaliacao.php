@@ -5,6 +5,8 @@
         <option value="Trabalho">Trabalho</option>
         <option value="Atividade">Atividade</option>
         <option value="Seminário">Seminário</option>
+        <option value="Reposição">Reposição (substitui a menor nota)</option>
+        <option value="Nota Final">Nota Final</option>
         <option value="outro">Outro</option>
     </select>
     <small>O nome é numerado sozinho (ex.: "Prova 2" se já existir uma "Prova 1").</small>

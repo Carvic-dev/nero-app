@@ -59,13 +59,14 @@ final class Disciplina
         bool $usaPeso,
         float $notaMinima,
         ?int $qtdAvaliacoesPrevistas,
-        ?float $pesoPrevistoTotal
+        ?float $pesoPrevistoTotal,
+        ?float $notaFinalPiso = null
     ): int {
         $stmt = Database::connection()->prepare(
             'insert into disciplinas
-                (periodo_id, nome, carga_horaria, usa_peso, nota_minima, qtd_avaliacoes_previstas, peso_previsto_total)
+                (periodo_id, nome, carga_horaria, usa_peso, nota_minima, qtd_avaliacoes_previstas, peso_previsto_total, nota_final_piso)
              values
-                (:periodo_id, :nome, :carga_horaria, :usa_peso, :nota_minima, :qtd_avaliacoes_previstas, :peso_previsto_total)
+                (:periodo_id, :nome, :carga_horaria, :usa_peso, :nota_minima, :qtd_avaliacoes_previstas, :peso_previsto_total, :nota_final_piso)
              returning id'
         );
         $stmt->execute([
@@ -76,6 +77,7 @@ final class Disciplina
             'nota_minima' => $notaMinima,
             'qtd_avaliacoes_previstas' => $qtdAvaliacoesPrevistas,
             'peso_previsto_total' => $pesoPrevistoTotal,
+            'nota_final_piso' => $notaFinalPiso,
         ]);
 
         return (int) $stmt->fetchColumn();
@@ -88,7 +90,8 @@ final class Disciplina
         bool $usaPeso,
         float $notaMinima,
         ?int $qtdAvaliacoesPrevistas,
-        ?float $pesoPrevistoTotal
+        ?float $pesoPrevistoTotal,
+        ?float $notaFinalPiso = null
     ): void {
         $stmt = Database::connection()->prepare(
             'update disciplinas set
@@ -97,7 +100,8 @@ final class Disciplina
                 usa_peso = :usa_peso,
                 nota_minima = :nota_minima,
                 qtd_avaliacoes_previstas = :qtd_avaliacoes_previstas,
-                peso_previsto_total = :peso_previsto_total
+                peso_previsto_total = :peso_previsto_total,
+                nota_final_piso = :nota_final_piso
              where id = :id'
         );
         $stmt->execute([
@@ -108,6 +112,7 @@ final class Disciplina
             'nota_minima' => $notaMinima,
             'qtd_avaliacoes_previstas' => $qtdAvaliacoesPrevistas,
             'peso_previsto_total' => $pesoPrevistoTotal,
+            'nota_final_piso' => $notaFinalPiso,
         ]);
     }
 

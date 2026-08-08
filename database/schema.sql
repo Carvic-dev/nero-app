@@ -79,6 +79,7 @@ create table disciplinas (
     nota_minima numeric(4,2) not null default 6.00,
     qtd_avaliacoes_previstas integer,
     peso_previsto_total numeric(6,2),
+    nota_final_piso numeric(4,2),
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now()
 );

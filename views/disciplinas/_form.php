@@ -42,6 +42,13 @@ $usaPeso = !empty($disciplina['usa_peso']);
         <small>Opcional — ex: se as avaliações somam 10 pontos no total, informe 10.</small>
     </div>
 
+    <div class="form-grupo">
+        <label for="nota_final_piso">Piso pra prova final</label>
+        <input type="number" id="nota_final_piso" name="nota_final_piso" step="0.01" min="0" max="10"
+               value="<?= htmlspecialchars((string) ($disciplina['nota_final_piso'] ?? '')) ?>">
+        <small>Opcional. Se a média ficar abaixo da nota mínima mas igual ou acima desse piso, a disciplina fica elegível pra prova final. Deixe em branco se não se aplica.</small>
+    </div>
+
     <button class="btn" type="submit"><?= htmlspecialchars($textoBotao) ?></button>
 </form>
 
