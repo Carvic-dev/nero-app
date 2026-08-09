@@ -1,0 +1,47 @@
+name: Backup do banco (Supabase)
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instalar cliente PostgreSQL e GnuPG
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client gnupg
+
+      - name: Definir nome do arquivo
+        run: echo "DATA=$(date -u +%F)" >> "$GITHUB_ENV"
+
+      - name: Gerar dump e criptografar
+        env:
+          PGHOST: ${{ secrets.SUPABASE_DB_HOST }}
+          PGPORT: ${{ secrets.SUPABASE_DB_PORT }}
+          PGDATABASE: ${{ secrets.SUPABASE_DB_NAME }}
+          PGUSER: ${{ secrets.SUPABASE_DB_USER }}
+          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+
+          pg_dump --no-owner --no-privileges \
+            | gzip \
+            | gpg --batch --yes --symmetric --cipher-algo AES256 \
+                  --passphrase "$BACKUP_PASSPHRASE" \
+                  -o "backup-${DATA}.sql.gz.gpg"
+
+          tamanho=$(stat -c%s "backup-${DATA}.sql.gz.gpg")
+          echo "Backup gerado: ${tamanho} bytes"
+          if [ "$tamanho" -lt 1024 ]; then
+            echo "Backup suspeito de estar vazio/pequeno demais, abortando." >&2
+            exit 1
+          fi
+
+      - name: Publicar backup como artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-backup-${{ env.DATA }}
+          path: backup-*.sql.gz.gpg
+          retention-days: 30
