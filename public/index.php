@@ -50,6 +50,15 @@ $historico = new HistoricoController();
 
 $router->get('/', $protegido([$dashboard, 'index']));
 
+// Usado por um ping externo pra manter o serviço acordado no Render (free
+// tier dorme após 15 min sem requisições). Não toca no banco de propósito,
+// pra não gastar conexão/tempo à toa a cada 10 minutos.
+$router->get('/health', static function (): void {
+    http_response_code(200);
+    header('Content-Type: text/plain');
+    echo 'ok';
+});
+
 $router->get('/login', [$auth, 'mostrarLogin']);
 $router->post('/login', [$auth, 'login']);
 $router->get('/registro', [$auth, 'mostrarRegistro']);
