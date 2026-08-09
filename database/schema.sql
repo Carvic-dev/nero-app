@@ -25,6 +25,15 @@ create or replace trigger trg_users_updated_at
 before update on users
 for each row execute function set_updated_at();
 
+-- Contadores de rate limiting (login/registro). Fica de fora do drop-and-recreate
+-- de propósito: não guarda dado de usuário, só chave + janela + contagem.
+create table if not exists rate_limits (
+    chave text not null,
+    bucket bigint not null,
+    tentativas integer not null default 1,
+    primary key (chave, bucket)
+);
+
 create table profiles (
     id bigserial primary key,
     user_id bigint not null unique references users(id) on delete cascade,

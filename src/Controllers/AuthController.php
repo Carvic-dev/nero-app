@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Flash;
+use App\Core\RateLimiter;
 use App\Core\View;
 use App\Models\User;
 
@@ -25,6 +26,17 @@ final class AuthController
     {
         $email = trim((string) ($_POST['email'] ?? ''));
         $senha = (string) ($_POST['senha'] ?? '');
+
+        $ip = RateLimiter::ipCliente();
+        $dentroDoLimiteIp = RateLimiter::permitido("login:ip:{$ip}", 20, 900);
+        $dentroDoLimiteEmail = $email === ''
+            || RateLimiter::permitido('login:email:' . strtolower($email), 8, 900);
+
+        if (!$dentroDoLimiteIp || !$dentroDoLimiteEmail) {
+            Flash::set('erro', 'Muitas tentativas. Aguarde alguns minutos e tente novamente.');
+            header('Location: /login');
+            return;
+        }
 
         $user = $email !== '' ? User::findByEmail($email) : null;
 
@@ -50,6 +62,13 @@ final class AuthController
 
     public function registrar(): void
     {
+        $ip = RateLimiter::ipCliente();
+        if (!RateLimiter::permitido("registro:ip:{$ip}", 5, 3600)) {
+            Flash::set('erro', 'Muitas tentativas de cadastro. Aguarde um pouco e tente novamente.');
+            header('Location: /registro');
+            return;
+        }
+
         $email = trim((string) ($_POST['email'] ?? ''));
         $senha = (string) ($_POST['senha'] ?? '');
         $confirmacao = (string) ($_POST['confirmacao'] ?? '');
